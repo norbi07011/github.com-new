@@ -334,3 +334,11 @@ Teraz polecenia czyta głos telefonu. Jakość zależy od urządzenia i bywa mec
 | Głos telefonu (obecnie) | Bez kosztów, działa od razu | Brzmi sztucznie |
 | Głos wygenerowany w ElevenLabs | Naturalny, powtarzalny, szybko gotowy | Zużywa płatne kredyty konta; trzeba sprawdzić warunki użycia w aplikacji |
 | Nagranie własnym głosem | Najbardziej osobiste, bez opłat | Wymaga nagrań; dla autora to także trening mówienia |
+
+### Głos — stan po próbie
+
+Sesja „Rozmowa ze sobą” ma już nagrany głos: 12 klipów wygenerowanych w ElevenLabs głosem „Kamil” (polski, spokojny), po jednym na krok. Pozostałe sesje nadal czyta głos telefonu.
+
+- Koszt: 544 znaki z darmowego limitu 10 000 znaków miesięcznie na koncie właściciela. Bez opłat.
+- Pliki: `assets/audio/talk/01.mp3`–`12.mp3`, razem około 0,7 MB.
+- Ograniczenie: darmowy plan ElevenLabs według mojej wiedzy nie daje licencji komercyjnej i wymaga podania źródła. To wystarcza do własnych testów. Przed wypuszczeniem aplikacji dla ludzi trzeba sprawdzić aktualne warunki i albo przejść na płatny plan, albo nagrać głos samodzielnie. Niesprawdzone w tej sesji.

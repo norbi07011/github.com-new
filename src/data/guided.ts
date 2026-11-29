@@ -9,6 +9,10 @@ export type GuidedStep = {
   pause: number;
   /** The pause is time to answer the question, aloud or silently. */
   answer?: boolean;
+  /** A recorded voice clip for this step; without it the device voice reads `say`. */
+  audio?: number;
+  /** Length of the clip in seconds. */
+  audioSeconds?: number;
 };
 
 export type GuidedSession = {
@@ -72,32 +76,39 @@ export const guidedSessions: GuidedSession[] = [
 
 // A longer session built around questions: the voice asks, the background
 // sound carries the pause, the listener answers aloud or in thought.
+// The voice clips were generated with ElevenLabs (voice "Kamil"), one per step.
 guidedSessions.push({
   id: 'talk',
   title: 'Rozmowa ze sobą',
   short: 'Pytanie, cisza, twoja odpowiedź.',
   icon: 'chatbubbles-outline',
   steps: [
-    { say: 'Usiądź wygodnie. Przez kilka minut porozmawiasz ze sobą.', pause: 6 },
-    { say: 'Wdech nosem. Długi wydech ustami.', pause: 10 },
-    { say: 'Jeszcze raz. Wdech. I spokojny wydech.', pause: 10 },
-    { say: 'Zadam kilka pytań. Odpowiadaj na głos albo w myślach. Nie ma złych odpowiedzi.', pause: 5 },
-    { say: 'Pierwsze pytanie. Jak się teraz czujesz? Opisz to kilkoma słowami.', pause: 40, answer: true },
-    { say: 'Gdzie w ciele to czujesz?', pause: 30, answer: true },
-    { say: 'Co dziś było dla ciebie dobre? Nawet coś małego.', pause: 45, answer: true },
-    { say: 'Co dziś było trudne?', pause: 45, answer: true },
-    { say: 'Czego teraz potrzebujesz?', pause: 45, answer: true },
-    { say: 'Jedna mała rzecz, którą możesz dla siebie zrobić jeszcze dziś.', pause: 40, answer: true },
-    { say: 'Wróć do oddechu. Wdech. I długi wydech.', pause: 12 },
-    { say: 'Zauważ, jak się teraz czujesz. Dziękuję za tę rozmowę.', pause: 6 },
+    { say: 'Usiądź wygodnie. Przez kilka minut porozmawiasz ze sobą.', pause: 6, audio: require('../../assets/audio/talk/01.mp3'), audioSeconds: 3.02 },
+    { say: 'Wdech nosem. Długi wydech ustami.', pause: 10, audio: require('../../assets/audio/talk/02.mp3'), audioSeconds: 2.09 },
+    { say: 'Jeszcze raz. Wdech. I spokojny wydech.', pause: 10, audio: require('../../assets/audio/talk/03.mp3'), audioSeconds: 2.28 },
+    { say: 'Zadam kilka pytań. Odpowiadaj na głos albo w myślach. Nie ma złych odpowiedzi.', pause: 5, audio: require('../../assets/audio/talk/04.mp3'), audioSeconds: 4.37 },
+    { say: 'Pierwsze pytanie. Jak się teraz czujesz? Opisz to kilkoma słowami.', pause: 40, answer: true, audio: require('../../assets/audio/talk/05.mp3'), audioSeconds: 3.62 },
+    { say: 'Gdzie w ciele to czujesz?', pause: 30, answer: true, audio: require('../../assets/audio/talk/06.mp3'), audioSeconds: 1.35 },
+    { say: 'Co dziś było dla ciebie dobre? Nawet coś małego.', pause: 45, answer: true, audio: require('../../assets/audio/talk/07.mp3'), audioSeconds: 2.69 },
+    { say: 'Co dziś było trudne?', pause: 45, answer: true, audio: require('../../assets/audio/talk/08.mp3'), audioSeconds: 1.35 },
+    { say: 'Czego teraz potrzebujesz?', pause: 45, answer: true, audio: require('../../assets/audio/talk/09.mp3'), audioSeconds: 1.44 },
+    { say: 'Jedna mała rzecz, którą możesz dla siebie zrobić jeszcze dziś.', pause: 40, answer: true, audio: require('../../assets/audio/talk/10.mp3'), audioSeconds: 3.11 },
+    { say: 'Wróć do oddechu. Wdech. I długi wydech.', pause: 12, audio: require('../../assets/audio/talk/11.mp3'), audioSeconds: 2.37 },
+    { say: 'Zauważ, jak się teraz czujesz. Dziękuję za tę rozmowę.', pause: 6, audio: require('../../assets/audio/talk/12.mp3'), audioSeconds: 2.88 },
   ],
 });
 
 export const guidedById = (id: string) => guidedSessions.find((g) => g.id === id);
 
-/** Rough speaking time so steps have a predictable length with or without voice. */
-export const sayLength = (text: string) => Math.max(3, Math.round(text.split(/\s+/).length * 0.55));
+/**
+ * Seconds the instruction takes to say: the clip's real length when there is
+ * one, otherwise an estimate for the device voice.
+ */
+export const sayLength = (s: GuidedStep) =>
+  s.audioSeconds
+    ? Math.ceil(s.audioSeconds) + 1
+    : Math.max(3, Math.round(s.say.split(/\s+/).length * 0.55));
 
-export const stepLength = (s: GuidedStep) => sayLength(s.say) + s.pause;
+export const stepLength = (s: GuidedStep) => sayLength(s) + s.pause;
 
 export const sessionLength = (g: GuidedSession) => g.steps.reduce((sum, s) => sum + stepLength(s), 0);

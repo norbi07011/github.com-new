@@ -46,6 +46,12 @@ export function GuidedModal({ session, voice, music, visual, onVisual, onClose }
   const [done, setDone] = useState(false);
   const endsAt = useRef(0);
   const breath = useRef(new Animated.Value(0)).current;
+  const clip = useRef<AudioPlayer | null>(null);
+
+  const stopClip = () => {
+    clip.current?.remove();
+    clip.current = null;
+  };
 
   const step = session.steps[index];
   const total = sessionLength(session);
@@ -80,9 +86,17 @@ export function GuidedModal({ session, voice, music, visual, onVisual, onClose }
     if (!running || !voice) return;
     if (left !== stepLength(step)) return; // resumed mid-step: do not repeat
     try {
-      Speech.speak(step.say, { language: 'pl-PL', rate: 0.9 });
+      if (step.audio) {
+        // A recorded clip for this step.
+        clip.current?.remove();
+        const c = createAudioPlayer(step.audio);
+        clip.current = c;
+        c.play();
+      } else {
+        Speech.speak(step.say, { language: 'pl-PL', rate: 0.9 });
+      }
     } catch {
-      // No speech engine on this device: the text on screen is enough.
+      // No voice on this device: the text on screen is enough.
     }
     // Speak only on step change or (re)start.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -109,7 +123,13 @@ export function GuidedModal({ session, voice, music, visual, onVisual, onClose }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running, index]);
 
-  useEffect(() => stopVoice, []);
+  useEffect(
+    () => () => {
+      stopVoice();
+      stopClip();
+    },
+    [],
+  );
 
   // Background sound: one looping file, started by the Start button.
   const pad = useRef<AudioPlayer | null>(null);
@@ -129,7 +149,7 @@ export function GuidedModal({ session, voice, music, visual, onVisual, onClose }
     };
   }, [music]);
 
-  const speakingNow = running && stepLength(step) - left < sayLength(step.say);
+  const speakingNow = running && stepLength(step) - left < sayLength(step);
   useEffect(() => {
     const p = pad.current;
     if (!p) return;
@@ -144,6 +164,7 @@ export function GuidedModal({ session, voice, music, visual, onVisual, onClose }
 
   const close = () => {
     stopVoice();
+    stopClip();
     onClose();
   };
 
@@ -166,7 +187,10 @@ export function GuidedModal({ session, voice, music, visual, onVisual, onClose }
             label={running ? 'Pauza' : started ? 'Wznów' : 'Start'}
             icon={running ? 'pause' : 'play'}
             onPress={() => {
-              if (running) stopVoice();
+              if (running) {
+                stopVoice();
+                stopClip();
+              }
               setStarted(true);
               setRunning((r) => !r);
             }}
