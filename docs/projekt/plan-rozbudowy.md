@@ -148,3 +148,101 @@ Ryzyko: sam pomiar może podnosić presję. Jeśli po dwóch tygodniach własneg
 | Czas do pierwszego słowa | Wdrażać w 0.3 / odłożyć / pominąć | To najtrafniejszy pomiar głównej trudności, ale też największe ryzyko presji |
 | Trener AI | Model na urządzeniu / model przez API | Prywatność nagrań i zapisków, koszt, jakość rozmowy |
 | Plan 14 dni a plan 30 dni | Dwie osobne ścieżki / jeden połączony plan | Prostota pierwszego uruchomienia |
+
+## 8. Estetyka i sposób prowadzenia użytkownika
+
+Aplikacja ma być spokojna i przyjazna dla oka. Użytkownik ma ćwiczyć, a nie czytać.
+
+### Zasady
+
+| Zasada | Co oznacza w praktyce |
+| --- | --- |
+| Jedna rzecz na ekranie | Każdy krok treningu to osobny ekran z jednym pytaniem lub jednym działaniem |
+| Karty zamiast tekstu | Treść dzielimy na osobne karty z ikoną, tytułem i najwyżej dwoma zdaniami |
+| Trening w osobnym oknie | Wejście w ćwiczenie otwiera okno na cały ekran; reszta aplikacji znika |
+| Jedno dotknięcie | Wybór na skali od razu przechodzi dalej, bez dodatkowego przycisku „Dalej” |
+| Dużo powietrza | Duże odstępy, duża czcionka, zaokrąglone rogi, spokojne kolory |
+| Kolor niesie znaczenie | Każdy moduł ma własny odcień, ten sam na karcie i w oknie treningu |
+| Długie teksty na życzenie | Kompendium jest podzielone na sekcje, które rozwija się dotknięciem |
+| Tryb jasny i ciemny | Oba dopracowane, zgodne z ustawieniem telefonu |
+
+### Przebieg treningu
+
+1. Karta ćwiczenia: tytuł, jedno zdanie, przycisk „Zaczynam”.
+2. Napięcie przed: skala 0–10.
+3. Ćwiczenie: temat lub podpowiedź, duży minutnik.
+4. Napięcie po: skala 0–10.
+5. Jedno zdanie do dziennika (można pominąć) i zapis.
+
+### Do zrobienia później
+
+- Własna ikona aplikacji i ekran startowy.
+- Łagodne animacje przejść między krokami.
+- Ilustracje do kart modułów.
+- Krótkie dźwięki i wibracja na koniec minutnika.
+
+## 9. System głosowy i medytacje prowadzone
+
+### Pomysł
+
+Głos prowadzi użytkownika przez sesję: mówi, co zrobić, potem zostawia przerwę z cichą muzyką na wykonanie polecenia, potem podaje następne. Ten sam mechanizm obsługuje rozgrzewkę przed mówieniem, medytacje i później treningi mówienia prowadzone głosem.
+
+### Budowa sesji
+
+Każda sesja to lista kroków. Krok ma trzy pola:
+
+| Pole | Opis |
+| --- | --- |
+| Tekst | Jedno lub dwa krótkie zdania wypowiadane przez lektora i widoczne na ekranie |
+| Przerwa | Liczba sekund ciszy lub muzyki po wypowiedzi |
+| Typ przerwy | Cisza / muzyka w tle / czas na odpowiedź na głos |
+
+Zasada pisania scenariuszy: jedno polecenie na krok, zdania do 15 słów, przerwy od 10 do 60 sekund, całość od 1 do 15 minut.
+
+### Trzy etapy wdrożenia
+
+| Etap | Głos | Tło | Stan |
+| --- | --- | --- | --- |
+| 1 | Głos systemowy telefonu (synteza mowy), tekst zawsze na ekranie | Cisza i animacja oddechu | Wersja 0.2 |
+| 2 | Własne nagrania lektora, jeden plik na krok | Muzyka w tle, ściszana podczas mówienia | Wersja 0.4, razem z odtwarzaniem dźwięku |
+| 3 | Sesje wideo i dłuższe nagrania jako materiał do pobrania | Muzyka i obraz | Po uruchomieniu kanału YouTube |
+
+Etap 1 pozwala sprawdzić scenariusze, zanim cokolwiek nagramy. Tekst na ekranie zostaje na stałe, żeby sesja działała także bez dźwięku.
+
+### Biblioteka sesji
+
+| Sesja | Czas | Cel | Wersja |
+| --- | --- | --- | --- |
+| Rozgrzewka przed mówieniem | 1 min | Wydech, rozluźnienie szczęki i ramion, uruchomienie głosu | 0.2 |
+| Spokojny oddech | 3 min | Obniżenie pobudzenia przed rozmową lub po niej | 0.2 |
+| Trzy minuty uważności | 3 min | Zauważanie myśli bez oceniania | 0.2 |
+| Przegląd ciała | 8 min | Rozpoznawanie napięcia w ciele | 0.4 |
+| Przed trudną rozmową | 5 min | Oddech, intencja, pierwsze zdanie powiedziane na głos | 0.4 |
+| Po trudnej rozmowie | 5 min | Uspokojenie, co poszło dobrze, jedno zdanie do dziennika | 0.4 |
+| Dystans do myśli | 5 min | Ćwiczenie z rozdziału 04: „mam myśl, że…” | 0.4 |
+| Wieczorne podsumowanie | 5 min | Trzy emocje dnia; przerwy na odpowiedź na głos | 0.5 |
+| Mówienie prowadzone | 5–10 min | Głos podaje temat, przerwa na mówienie, następny temat | 0.5 |
+
+### Nagrania — jak je przygotować
+
+1. Scenariusz powstaje i jest testowany w aplikacji z głosem systemowym.
+2. Lektor nagrywa każdy krok osobno, spokojnym tempem, bez podkładu.
+3. Muzyka jest osobną ścieżką; aplikacja sama ją ścisza, gdy mówi lektor.
+4. Pliki są pobierane na życzenie, żeby aplikacja nie rosła.
+
+Dzięki osobnym plikom na krok można zmieniać długość przerw i kolejność bez ponownego nagrywania.
+
+### Bezpieczeństwo
+
+- Sesje są ćwiczeniami relaksu i uwagi, nie leczeniem.
+- Każdą sesję można przerwać jednym dotknięciem; nie ma kary za przerwanie.
+- U części osób skupienie na oddechu lub ciele nasila niepokój. Sesje proponują wtedy otwarcie oczu i skupienie na otoczeniu.
+- Muzyka i nagrania: wyłącznie własne lub na licencji pozwalającej na użycie w aplikacji.
+
+### Otwarte decyzje
+
+| Decyzja | Opcje |
+| --- | --- |
+| Kto nagrywa głos | Autor / wynajęty lektor / wysokiej jakości głos syntetyczny |
+| Skąd muzyka | Własna / kupiona licencja / utwory na wolnej licencji |
+| Języki sesji | Polski / polski i niderlandzki / także angielski |
