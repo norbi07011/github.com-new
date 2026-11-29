@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Body, Dots, Label, Scale, Sheet, Title } from '../components/ui';
+import { LevelPicker, amountLevels } from '../components/LevelPicker';
+import { Body, Dots, Label, Sheet, Title } from '../components/ui';
 import { Weekly, WeeklyId, today, weeklyDimensions } from '../storage';
 import { space } from '../theme';
 
@@ -31,9 +32,14 @@ export function WeeklyModal({ onClose, onSave }: Props) {
         <Label>{dim.title}</Label>
         <Title center>{dim.question}</Title>
         <Body center muted>
-          W ostatnim tygodniu. 0 — wcale, 10 — bardzo.
+          Pomyśl o ostatnim tygodniu.
         </Body>
-        <Scale name={dim.title} value={scores[dim.id] ?? null} onChange={pick} />
+        <LevelPicker
+          name={dim.title}
+          levels={amountLevels}
+          value={scores[dim.id] ?? null}
+          onChange={pick}
+        />
       </View>
     </Sheet>
   );

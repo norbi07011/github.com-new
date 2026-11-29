@@ -109,8 +109,8 @@ export const exercises: Exercise[] = [
     id: 'B4',
     module: 'B',
     title: 'O emocjach',
-    short: '„Czułem…, kiedy…, bo…”',
-    how: 'Dokończ na głos dla kilku różnych sytuacji: „Czułem…, kiedy…, bo było dla mnie ważne…”.',
+    short: '„Czuję…, kiedy…, bo…”',
+    how: 'Dokończ na głos dla kilku różnych sytuacji: „Czuję…, kiedy…, bo ważne jest dla mnie…”.',
     seconds: 180,
   },
   {
@@ -177,7 +177,7 @@ export const exercises: Exercise[] = [
     short: 'Po rozmowie: ciało, myśl, działanie.',
     how: 'Po rozmowie odpowiedz sobie na trzy pytania.',
     seconds: 300,
-    steps: ['Co poczułem w ciele?', 'Co pomyślałem?', 'Co zrobiłem?'],
+    steps: ['Co czuło ciało?', 'Jaka myśl się pojawiła?', 'Co z tym robię?'],
   },
   {
     id: 'C6',

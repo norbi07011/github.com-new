@@ -7,6 +7,8 @@ export type GuidedStep = {
   say: string;
   /** Seconds of quiet after the instruction. */
   pause: number;
+  /** The pause is time to answer the question, aloud or silently. */
+  answer?: boolean;
 };
 
 export type GuidedSession = {
@@ -67,6 +69,29 @@ export const guidedSessions: GuidedSession[] = [
     ],
   },
 ];
+
+// A longer session built around questions: the voice asks, the background
+// sound carries the pause, the listener answers aloud or in thought.
+guidedSessions.push({
+  id: 'talk',
+  title: 'Rozmowa ze sobą',
+  short: 'Pytanie, cisza, twoja odpowiedź.',
+  icon: 'chatbubbles-outline',
+  steps: [
+    { say: 'Usiądź wygodnie. Przez kilka minut porozmawiasz ze sobą.', pause: 6 },
+    { say: 'Wdech nosem. Długi wydech ustami.', pause: 10 },
+    { say: 'Jeszcze raz. Wdech. I spokojny wydech.', pause: 10 },
+    { say: 'Zadam kilka pytań. Odpowiadaj na głos albo w myślach. Nie ma złych odpowiedzi.', pause: 5 },
+    { say: 'Pierwsze pytanie. Jak się teraz czujesz? Opisz to kilkoma słowami.', pause: 40, answer: true },
+    { say: 'Gdzie w ciele to czujesz?', pause: 30, answer: true },
+    { say: 'Co dziś było dla ciebie dobre? Nawet coś małego.', pause: 45, answer: true },
+    { say: 'Co dziś było trudne?', pause: 45, answer: true },
+    { say: 'Czego teraz potrzebujesz?', pause: 45, answer: true },
+    { say: 'Jedna mała rzecz, którą możesz dla siebie zrobić jeszcze dziś.', pause: 40, answer: true },
+    { say: 'Wróć do oddechu. Wdech. I długi wydech.', pause: 12 },
+    { say: 'Zauważ, jak się teraz czujesz. Dziękuję za tę rozmowę.', pause: 6 },
+  ],
+});
 
 export const guidedById = (id: string) => guidedSessions.find((g) => g.id === id);
 

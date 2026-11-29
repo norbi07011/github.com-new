@@ -1,3 +1,4 @@
+import { AudioPlayer, createAudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, Text, View } from 'react-native';
@@ -10,6 +11,8 @@ import { radius, space, useTheme } from '../theme';
 type Props = {
   session: GuidedSession;
   voice: boolean;
+  /** Play the soft background sound. */
+  music: boolean;
   visual: Visual;
   onVisual: (v: Visual) => void;
   onClose: () => void;
@@ -29,7 +32,11 @@ const stopVoice = () => {
 };
 
 /** Voice-led session: one instruction, a pause to follow it, then the next. */
-export function GuidedModal({ session, voice, visual, onVisual, onClose }: Props) {
+// Quieter while the voice speaks, fuller in the pause.
+const VOLUME_SPEAK = 0.12;
+const VOLUME_REST = 0.4;
+
+export function GuidedModal({ session, voice, music, visual, onVisual, onClose }: Props) {
   const t = useTheme();
   const tint = t.tints.calm;
   const [index, setIndex] = useState(0);
@@ -104,6 +111,37 @@ export function GuidedModal({ session, voice, visual, onVisual, onClose }: Props
 
   useEffect(() => stopVoice, []);
 
+  // Background sound: one looping file, started by the Start button.
+  const pad = useRef<AudioPlayer | null>(null);
+  useEffect(() => {
+    if (!music) return;
+    try {
+      const p = createAudioPlayer(require('../../assets/audio/pad.wav'));
+      p.loop = true;
+      p.volume = VOLUME_SPEAK;
+      pad.current = p;
+    } catch {
+      // No audio on this device: the session works in silence.
+    }
+    return () => {
+      pad.current?.remove();
+      pad.current = null;
+    };
+  }, [music]);
+
+  const speakingNow = running && stepLength(step) - left < sayLength(step.say);
+  useEffect(() => {
+    const p = pad.current;
+    if (!p) return;
+    try {
+      p.volume = speakingNow ? VOLUME_SPEAK : VOLUME_REST;
+      if (running && !done) p.play();
+      else p.pause();
+    } catch {
+      // Ignore: sound is optional.
+    }
+  }, [running, done, speakingNow]);
+
   const close = () => {
     stopVoice();
     onClose();
@@ -111,7 +149,7 @@ export function GuidedModal({ session, voice, visual, onVisual, onClose }: Props
 
   const scale = breath.interpolate({ inputRange: [0, 1], outputRange: [1, 1.35] });
   // The bars are lively while the instruction is being read, calm in the pause.
-  const speaking = running && stepLength(step) - left < sayLength(step.say);
+  const speaking = speakingNow;
   const level = !running ? 'idle' : speaking ? 'speak' : 'rest';
 
   return (
@@ -211,6 +249,11 @@ export function GuidedModal({ session, voice, visual, onVisual, onClose }: Props
             {step.say}
           </Text>
         )}
+        {started && !done && step.answer && !speaking ? (
+          <Body center muted>
+            Odpowiedz na głos albo w myślach.
+          </Body>
+        ) : null}
       </View>
     </Sheet>
   );

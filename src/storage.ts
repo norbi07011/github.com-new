@@ -16,6 +16,8 @@ export type Profile = {
   voice: boolean;
   /** What a guided session shows: breathing circle or sound waves. */
   visual: Visual;
+  /** Play the soft background sound in guided sessions. */
+  music: boolean;
   /** Show the time from start to first sound in recordings. Off by default. */
   measureStart: boolean;
   onboarded: boolean;
@@ -44,12 +46,12 @@ export type Sample = {
 };
 
 export const weeklyDimensions = [
-  { id: 'start', title: 'Start', question: 'Jak łatwo było mi zacząć mówić?' },
-  { id: 'flow', title: 'Ciągłość', question: 'Jak rzadko cofałem się, żeby poprawić zdanie?' },
-  { id: 'links', title: 'Skojarzenia', question: 'Jak łatwo przechodziłem do kolejnych myśli?' },
-  { id: 'courage', title: 'Odwaga', question: 'Jak swobodnie mówiłem to, co naprawdę myślę?' },
-  { id: 'depth', title: 'Rozwijanie', question: 'Jak długo potrafiłem wyjaśniać jedną myśl?' },
-  { id: 'natural', title: 'Naturalność', question: 'Jak rzadko układałem zdanie w głowie przed powiedzeniem?' },
+  { id: 'start', title: 'Start', question: 'Czy łatwo było zacząć mówić?' },
+  { id: 'flow', title: 'Ciągłość', question: 'Czy udawało się mówić dalej, bez poprawiania zdań?' },
+  { id: 'links', title: 'Skojarzenia', question: 'Czy jedna myśl łatwo prowadziła do następnej?' },
+  { id: 'courage', title: 'Odwaga', question: 'Czy udawało się mówić to, co naprawdę myślę?' },
+  { id: 'depth', title: 'Rozwijanie', question: 'Czy udawało się rozwinąć myśl, a nie kończyć na jednym zdaniu?' },
+  { id: 'natural', title: 'Naturalność', question: 'Czy udawało się mówić bez układania zdań w głowie?' },
 ] as const;
 
 export type WeeklyId = (typeof weeklyDimensions)[number]['id'];
@@ -91,6 +93,7 @@ const freshProfile = (): Profile => ({
   goal: null,
   voice: true,
   visual: 'breath',
+  music: true,
   measureStart: false,
   onboarded: false,
 });

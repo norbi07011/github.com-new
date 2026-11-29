@@ -1,4 +1,5 @@
 import { Pressable, Text, View } from 'react-native';
+import { tensionWord } from '../components/LevelPicker';
 import { PlayButton } from '../components/PlayButton';
 import { Body, Button, Card, Heading, Icon, Title } from '../components/ui';
 import { exerciseById } from '../data/exercises';
@@ -17,11 +18,9 @@ type Props = {
 };
 
 const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
-const fmt = (n: number) => n.toFixed(1).replace('.', ',');
 /** Polish plural: 1 ćwiczenie, 2–4 ćwiczenia, 5+ ćwiczeń. */
 const plural = (n: number, one: string, few: string, many: string) =>
   n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
-const signed = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
 
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
 
@@ -56,8 +55,7 @@ export function Journal({
                 <View style={{ flexDirection: 'row' }}>
                   <Text style={{ color: t.text, fontSize: 15, flex: 1 }}>{d.title}</Text>
                   <Text style={{ color: t.muted, fontSize: 15, fontVariant: ['tabular-nums'] }}>
-                    {v}
-                    {delta !== 0 ? `  (${delta > 0 ? '+' : '−'}${Math.abs(delta)})` : ''}
+                    {delta > 0 ? '↑ lepiej' : delta < 0 ? '↓ słabiej' : ''}
                   </Text>
                 </View>
                 <View style={{ height: 8, borderRadius: 4, backgroundColor: t.border }}>
@@ -171,7 +169,7 @@ export function Journal({
   }
 
   const days = new Set(entries.map((e) => e.date)).size;
-  const change = avg(entries.map((e) => e.after - e.before));
+  const eased = entries.filter((e) => e.after < e.before).length;
 
   const byExercise = new Map<string, number[]>();
   for (const e of entries) {
@@ -194,13 +192,13 @@ export function Journal({
           value={String(entries.length)}
         />
         <Stat label={days === 1 ? 'dzień' : 'dni'} value={String(days)} />
-        <Stat label="napięcie" value={signed(change)} good={change < 0} />
+        <Stat label="razy lżej po" value={String(eased)} good={eased > 0} />
       </View>
 
       <Card>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.s }}>
           <Icon name="trending-down-outline" color={t.accent} />
-          <Heading>Co obniża napięcie</Heading>
+          <Heading>Co ci pomaga</Heading>
         </View>
         {ranking.map((r) => (
           <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', gap: space.s }}>
@@ -210,15 +208,12 @@ export function Journal({
             <Text style={{ color: t.muted, fontSize: 13 }}>{r.n}×</Text>
             <Text
               style={{
-                color: r.delta < 0 ? t.accent : r.delta > 0 ? t.danger : t.muted,
-                fontSize: 17,
+                color: r.delta < -0.5 ? t.accent : r.delta > 0.5 ? t.danger : t.muted,
+                fontSize: 15,
                 fontWeight: '700',
-                minWidth: 52,
-                textAlign: 'right',
-                fontVariant: ['tabular-nums'],
               }}
             >
-              {signed(r.delta)}
+              {r.delta < -0.5 ? 'pomaga' : r.delta > 0.5 ? 'podnosi' : 'bez zmian'}
             </Text>
           </View>
         ))}
@@ -245,15 +240,19 @@ export function Journal({
                     paddingVertical: 6,
                   }}
                 >
-                  <Text style={{ color: tint.fg, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
-                    {e.before} → {e.after}
-                  </Text>
+                  <Icon
+                    name={e.after < e.before ? 'arrow-down' : e.after > e.before ? 'arrow-up' : 'remove'}
+                    size={18}
+                    color={tint.fg}
+                  />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={{ color: t.text, fontSize: 16, fontWeight: '600' }}>
                     {ex?.title ?? e.exerciseId}
                   </Text>
-                  <Text style={{ color: t.muted, fontSize: 13 }}>{e.date}</Text>
+                  <Text style={{ color: t.muted, fontSize: 13 }}>
+                    {e.date} · {tensionWord(e.before)} → {tensionWord(e.after)}
+                  </Text>
                 </View>
                 <Pressable
                   accessibilityRole="button"

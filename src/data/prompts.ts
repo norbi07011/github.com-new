@@ -22,9 +22,10 @@ const words = [
 ];
 
 const openers = [
-  'Dziś zauważyłem, że…', 'Najbardziej lubię, kiedy…', 'Ostatnio dużo myślę o tym, że…',
-  'Kiedy byłem mały…', 'Gdybym miał wolny tydzień…', 'Jedna rzecz, która mnie cieszy, to…',
-  'Nie rozumiem, dlaczego…', 'Chciałbym się nauczyć…', 'W ludziach cenię…', 'Dobry dzień to taki, w którym…',
+  'Dziś zwróciło moją uwagę, że…', 'Najbardziej lubię, kiedy…', 'Ostatnio dużo myślę o tym, że…',
+  'W dzieciństwie…', 'Gdyby trafił mi się wolny tydzień…', 'Jedna rzecz, która mnie cieszy, to…',
+  'Nie rozumiem, dlaczego…', 'Chcę się nauczyć…', 'W ludziach cenię…',
+  'Dobry dzień to taki, w którym…', 'Zaskoczyło mnie, że…', 'Lubię miejsca, w których…',
 ];
 
 const opinions = [
@@ -32,23 +33,31 @@ const opinions = [
   'Miasto czy wieś?', 'Czy warto wstawać wcześnie?', 'Czy trzeba mówić wszystko, co się myśli?',
   'Co jest ważniejsze: talent czy praca?', 'Czy pieniądze dają spokój?',
   'Czy ludzie mogą się zmienić?', 'Czy lepiej planować, czy działać spontanicznie?',
-  'Co sprawia, że rozmowa jest dobra?',
+  'Co sprawia, że rozmowa jest dobra?', 'Czy warto mówić o swoich uczuciach?',
+  'Po czym poznać dobrego przyjaciela?',
 ];
 
+// Questions about oneself, from easy to personal. Written so that anyone can
+// answer them, whatever their gender or situation.
 const self: Record<Depth, string[]> = {
   light: [
-    'Co mnie dziś ucieszyło?', 'Co lubię robić w wolnym czasie?', 'Jaki był mój dzień?',
-    'Co mnie ostatnio zaciekawiło?', 'Za co jestem dziś wdzięczny?', 'Co mi dobrze wychodzi?',
+    'Co mnie dziś ucieszyło?', 'Co lubię robić w wolnym czasie?', 'Jak minął mi dzień?',
+    'Co mnie ostatnio zaciekawiło?', 'Za co dziś dziękuję?', 'Co mi dobrze wychodzi?',
+    'Jakie miejsce lubię i dlaczego?', 'Przy kim czuję się swobodnie?',
+    'Co mnie ostatnio rozśmieszyło?', 'Jaki smak albo zapach kojarzy mi się z domem?',
   ],
   medium: [
-    'Co chciałbym zmienić w swoim tygodniu?', 'Czego ostatnio unikam?',
-    'Co jest dla mnie ważne w relacjach?', 'Jak chciałbym żyć za pięć lat?',
-    'Co mnie ostatnio zdenerwowało i dlaczego?', 'Z czego jestem dumny?',
+    'Co chcę zmienić w swoim tygodniu?', 'Czego ostatnio unikam?',
+    'Co jest dla mnie ważne w relacjach?', 'Jak chcę żyć za pięć lat?',
+    'Co mnie ostatnio zdenerwowało i dlaczego?', 'Co uważam za swój sukces?',
+    'Kiedy ostatnio było mi naprawdę dobrze?', 'Czego potrzebuję od bliskich?',
+    'W jakich sytuacjach trudno mi się odezwać?', 'Co pomaga mi się uspokoić?',
   ],
   deep: [
     'Czego się boję?', 'Co mnie ostatnio boli?',
-    'Co chciałbym powiedzieć ludziom, a dotąd nie potrafiłem?',
+    'Co chcę powiedzieć ludziom, a dotąd się nie udawało?',
     'Czego naprawdę chcę od życia?', 'Za czym tęsknię?',
+    'Co chcę sobie wybaczyć?', 'Kim chcę być dla innych?',
   ],
 };
 

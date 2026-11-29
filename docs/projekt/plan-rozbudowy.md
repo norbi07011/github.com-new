@@ -135,7 +135,7 @@ Ryzyko: sam pomiar może podnosić presję. Jeśli po dwóch tygodniach własneg
 | --- | --- | --- |
 | 0.2 — zrobione | Moduł D bez dźwięku: ćwiczenia D1–D3 i D6, zestawy podpowiedzi, plan 30 dni, wybór celu, rozgrzewka, samoocena tygodniowa; nowy wygląd z kartami i treningiem w osobnym oknie; sesje prowadzone głosem systemowym | Tydzień własnego używania |
 | 0.3 — zrobione | Nagrywanie dźwięku, D5, próbki z odsłuchem (pierwsza i ostatnia oznaczone), opcjonalny czas do pierwszego słowa. Sprawdzone w przeglądarce; nagrywanie na telefonie do sprawdzenia przez właściciela. | Sprawdzenie, czy pomiar nie podnosi napięcia |
-| 0.4 | Bit i metronom, D4 w trybach z rymami i bez, D7 spacer z podpowiedziami głosowymi | — |
+| 0.4 — częściowo | Zrobione: odpowiedzi słowami zamiast skali liczbowej, podkład dźwiękowy w sesjach, sesja „Rozmowa ze sobą”, przyjaźniejsze pytania. Zostało: bit i metronom, D4 w trybach z rymami i bez, D7 spacer z podpowiedziami głosowymi | — |
 | 0.5 | Drabina sytuacji, zadania w prawdziwym życiu, przypomnienia, eksport dla specjalisty, plik instalacyjny na Androida | Decyzja, czy aplikacja jest gotowa dla pierwszych testerów |
 | 0.6 | Budowanie repertuaru, podpowiedzi w trzech językach, podpowiedzi rymów | — |
 | 1.0 | Trener AI i symulator rozmów; laboratorium emocji i dziennik ABC z pierwotnej specyfikacji | Decyzja o modelu AI i sposobie przechowywania danych |
@@ -246,3 +246,91 @@ Dzięki osobnym plikom na krok można zmieniać długość przerw i kolejność 
 | Kto nagrywa głos | Autor / wynajęty lektor / wysokiej jakości głos syntetyczny |
 | Skąd muzyka | Własna / kupiona licencja / utwory na wolnej licencji |
 | Języki sesji | Polski / polski i niderlandzki / także angielski |
+
+## 10. Pytania o samopoczucie — co sprawdziłam i co zmieniamy
+
+### Problem
+
+Pytanie „Ile masz teraz napięcia?” ze skalą 0–10 było niezrozumiałe: nie wiadomo, o co pyta ani po co.
+
+### Co mówią źródła
+
+| Ustalenie | Źródło | Uwaga |
+| --- | --- | --- |
+| Skala napięcia (SUDS) pochodzi z terapii lęku z lat 60. i ma wersje 0–10 oraz 0–100 | Opis skali, przegląd z 2025 r. | Sprawdzone w wyszukiwarce |
+| Liczby bez opisu są trudne; pomaga przypisanie do nich konkretnych, własnych doświadczeń | Materiały kliniczne o ekspozycji | Sprawdzone |
+| Trafność samej skali nie jest mocno udowodniona, więc wyniki traktujemy jako orientacyjne | Przegląd z 2025 r. | Sprawdzone |
+| Standardowej wersji pięciostopniowej nie znalazłam | — | Nasza wersja słowna to własna decyzja projektowa, nie gotowe narzędzie |
+| Nazywanie emocji często pomaga, ale badania nie są jednoznaczne | Przeglądy o różnicowaniu emocji | Dlatego nazywanie emocji jest ćwiczeniem, a nie obietnicą |
+
+### Co zmieniliśmy
+
+- Pytanie brzmi teraz „Jak czuje się teraz twoje ciało?”, z podpowiedzią, gdzie szukać: ramiona, szczęka, oddech.
+- Zamiast liczb jest pięć odpowiedzi słowami, każda z krótkim opisem z ciała.
+- Na ekranie jest jedno zdanie o tym, po co pytamy: żeby pokazać, co pomaga.
+- Dziennik pokazuje słowa („Mocne → Lekkie napięcie”) i proste oceny ćwiczeń: pomaga, bez zmian, podnosi.
+- Samoocena tygodnia też używa słów. Pytania są napisane tak, żeby pasowały do każdej osoby.
+
+## 11. Poziomy programu
+
+Pięć poziomów zamiast jednej listy ćwiczeń. Poziomy opisują, co człowiek już potrafi; nie są wyścigiem.
+
+| Poziom | Nazwa | Co ćwiczymy | Skąd metoda | Po czym poznać, że można iść dalej |
+| --- | --- | --- | --- | --- |
+| 1 | Ciało i głos | Oddech, rozluźnienie, pierwsze słowo, zaczynanie zdań | Relaksacja, stopniowanie trudności | Zaczynasz mówić w ćwiczeniu bez długiego przygotowania |
+| 2 | Słowa | Skojarzenia, freestyle, rozwijanie jednej myśli, nagranie bez powtórek | Improwizacja | Mówisz dwie minuty na losowy temat bez cofania się |
+| 3 | Emocje i myśli | Nazywanie emocji, oddzielanie emocji od interpretacji, dystans do myśli | CBT, ACT, uważność | Potrafisz nazwać emocję i myśl, która za nią stoi |
+| 4 | Rozmowa | Słuchanie, parafraza, pytania otwarte, mówienie o potrzebach | Dialog motywujący, porozumienie bez przemocy | Używasz parafrazy w prawdziwej rozmowie |
+| 5 | Relacje | Obserwacja bez zgadywania, granice, wspieranie innych | Mentalizacja, pierwsza pomoc psychologiczna | Sprawdzasz swoje domysły pytaniem, zamiast zakładać |
+
+Stan w aplikacji: poziomy 1, 2 i 4 mają ćwiczenia (moduły A, D, B i C). Poziom 3 ma na razie tylko sesje w zakładce Spokój. Poziom 5 jest opisany w kompendium, bez ćwiczeń w aplikacji.
+
+Do zrobienia: pokazać poziomy w aplikacji jako ścieżkę, dodać ćwiczenia poziomu 3 (laboratorium emocji, zapis myśli) i poziomu 5 (obserwacja → hipoteza → pytanie).
+
+## 12. Medytacja z pytaniami
+
+### Przebieg
+
+Sesja „Rozmowa ze sobą” jest już w aplikacji. Trwa około 6 minut.
+
+| Część | Czas | Co się dzieje |
+| --- | --- | --- |
+| Wejście | ok. 1 min | Wygodna pozycja, dwa spokojne oddechy, zapowiedź pytań |
+| Pytania | ok. 4,5 min | Sześć pytań. Po każdym 30–45 sekund podkładu na odpowiedź, na głos albo w myślach |
+| Wyjście | ok. 0,5 min | Powrót do oddechu, zauważenie zmiany |
+
+Pytania idą od najłatwiejszego do bardziej osobistego: jak się czujesz → gdzie w ciele → co było dobre → co było trudne → czego potrzebujesz → jedna mała rzecz dla siebie.
+
+### Zasady pisania scenariusza
+
+Z poradników dla prowadzących medytacje (sprawdzone w wyszukiwarce):
+
+- Układ: wprowadzenie, część główna, łagodny powrót.
+- Krótkie pauzy po zdaniu: 2–5 sekund. Długie pauzy: 10–30 sekund.
+- Tekst czytany powoli; scenariusz sprawdza się, czytając go na głos.
+
+Nasze pauzy na odpowiedź (30–45 s) są dłuższe niż typowe, bo człowiek ma w nich mówić, a nie tylko słuchać. Do sprawdzenia w praktyce, czy nie są za długie.
+
+### Podkład dźwiękowy
+
+W aplikacji jest własny, wygenerowany podkład: miękki, niski dźwięk z trzech tonów (110, 165 i 220 Hz), który zapętla się bez przerwy. Gra ciszej, gdy głos mówi, i głośniej w pauzie. Powstaje skryptem `scripts/make-pad.mjs`, więc nie ma kwestii licencji.
+
+### „Częstotliwości” — co wiadomo
+
+| Twierdzenie | Stan wiedzy |
+| --- | --- |
+| Dudnienia różnicowe (binaural beats) zmniejszają lęk | [umiarkowane] — metaanaliza z 2019 r. podaje średni efekt, ale nowsze przeglądy opisują małe badania o różnych metodach. Wymagają słuchawek. |
+| Muzyka 432 Hz lub „częstotliwości solfeżowe” leczą | Nie znalazłam badań, które by to potwierdzały. Nie używamy takich obietnic. |
+| Spokojna, wolna muzyka pomaga się odprężyć | Rozsądne założenie; wybieramy dźwięk, bo jest przyjemny, a nie dlatego, że „leczy”. |
+
+W aplikacji nie piszemy, że dźwięk ma działanie lecznicze. Dudnienia różnicowe można dodać później jako opcję dla słuchawek, opisaną uczciwie.
+
+### Głos
+
+Teraz polecenia czyta głos telefonu. Jakość zależy od urządzenia i bywa mechaniczna. Lepszy głos to otwarta decyzja:
+
+| Opcja | Plusy | Minusy |
+| --- | --- | --- |
+| Głos telefonu (obecnie) | Bez kosztów, działa od razu | Brzmi sztucznie |
+| Głos wygenerowany w ElevenLabs | Naturalny, powtarzalny, szybko gotowy | Zużywa płatne kredyty konta; trzeba sprawdzić warunki użycia w aplikacji |
+| Nagranie własnym głosem | Najbardziej osobiste, bez opłat | Wymaga nagrań; dla autora to także trening mówienia |

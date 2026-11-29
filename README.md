@@ -4,12 +4,12 @@ Aplikacja do treningu komunikacji i rozumienia siebie. Jeden kod działa na Andr
 
 Obecna wersja jest budowana dla jednej osoby — autora. Dopiero po sprawdzeniu, że program działa, trafi do innych.
 
-## Co jest w wersji 0.3
+## Co jest w wersji 0.4
 
 | Zakładka | Co robi |
 | --- | --- |
 | Dziś | Karty ćwiczeń na bieżący dzień planu (14 lub 30 dni), rozgrzewka, wskazówka dnia |
-| Spokój | Sesje prowadzone głosem telefonu: rozgrzewka, spokojny oddech, trzy minuty uważności |
+| Spokój | Sesje prowadzone głosem telefonu z cichym podkładem: rozgrzewka, spokojny oddech, trzy minuty uważności, rozmowa ze sobą (pytania i pauzy na odpowiedź) |
 | Dziennik | Zmiana napięcia po ćwiczeniach, ranking ćwiczeń, nagrania głosu z odsłuchem, cotygodniowa samoocena w sześciu wymiarach |
 | Wiedza | Kompendium (rozdziały 00–05) w rozwijanych sekcjach, dostępne bez internetu |
 | Profil | Zmiana planu, głos w sesjach, pomiar startu (domyślnie wyłączony), usunięcie danych, numery pomocowe |
@@ -38,6 +38,7 @@ npm start
 | --- | --- |
 | `npm run typecheck` | Sprawdzenie typów |
 | `npm run content` | Przebudowanie treści biblioteki po zmianie plików w `docs/kompendium` |
+| `npm run pad` | Wygenerowanie podkładu dźwiękowego do sesji |
 | `npx expo export --platform web` | Statyczna wersja webowa w katalogu `dist` |
 
 ## Struktura

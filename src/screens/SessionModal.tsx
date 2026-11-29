@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, Text, TextInput, Vibration, View } from 'react-native';
 import { Recorded, RecordingRun } from '../components/RecordingRun';
-import { Body, Button, Dots, Icon, Label, Scale, Sheet, Title } from '../components/ui';
+import { LevelPicker, tensionLevels } from '../components/LevelPicker';
+import { Body, Button, Dots, Icon, Label, Sheet, Title } from '../components/ui';
 import { Exercise, moduleIcons, moduleNames } from '../data/exercises';
 import { Depth, depthNames, nextPrompt, promptLabels } from '../data/prompts';
 import { Entry, today } from '../storage';
@@ -136,11 +137,19 @@ export function SessionModal({ exercise, allowDeep, onClose, onSave }: Props) {
 
       {step === 'before' && (
         <View style={{ gap: space.l }}>
-          <Title center>Ile masz teraz napięcia?</Title>
+          <Title center>Jak czuje się teraz twoje ciało?</Title>
           <Body center muted>
-            0 to pełny spokój, 10 to bardzo dużo.
+            Sprawdź ramiona, szczękę i oddech. Nie ma złej odpowiedzi.
           </Body>
-          <Scale name="Napięcie przed" value={before} onChange={pickThen(setBefore, 'run')} />
+          <LevelPicker
+            name="Przed"
+            levels={tensionLevels}
+            value={before}
+            onChange={pickThen(setBefore, 'run')}
+          />
+          <Body center muted>
+            Zapytam jeszcze raz po ćwiczeniu. Tak zobaczysz, co ci pomaga.
+          </Body>
         </View>
       )}
 
@@ -253,22 +262,27 @@ export function SessionModal({ exercise, allowDeep, onClose, onSave }: Props) {
         <View style={{ gap: space.l }}>
           <Title center>A teraz?</Title>
           <Body center muted>
-            Ile masz napięcia po ćwiczeniu?
+            Jak czuje się ciało po ćwiczeniu?
           </Body>
-          <Scale name="Napięcie po" value={after} onChange={pickThen(setAfter, 'note')} />
+          <LevelPicker
+            name="Po"
+            levels={tensionLevels}
+            value={after}
+            onChange={pickThen(setAfter, 'note')}
+          />
         </View>
       )}
 
       {step === 'note' && (
         <View style={{ gap: space.l }}>
-          <Title center>Co zauważyłeś?</Title>
+          <Title center>Co udało się zauważyć?</Title>
           <Body center muted>
             Jedno zdanie. Możesz też zostawić puste.
           </Body>
           <TextInput
             value={note}
             onChangeText={setNote}
-            placeholder="Np. łatwiej, gdy zacząłem od wydechu"
+            placeholder="Np. łatwiej po spokojnym wydechu"
             placeholderTextColor={t.muted}
             multiline
             accessibilityLabel="Notatka po ćwiczeniu"
