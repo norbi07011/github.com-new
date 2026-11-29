@@ -183,6 +183,8 @@ export default function App() {
             key={guided.id}
             session={guided}
             voice={profile.voice}
+            visual={profile.visual}
+            onVisual={(visual) => updateProfile({ ...profile, visual })}
             onClose={() => setGuided(null)}
           />
         )}

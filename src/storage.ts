@@ -5,6 +5,8 @@ import type { Path } from './data/exercises';
 
 export type Goal = 'speaking' | 'freestyle' | 'emotions' | 'conversations' | 'all';
 
+export type Visual = 'breath' | 'waves';
+
 export type Profile = {
   /** Local calendar date (YYYY-MM-DD) on which the current path started. */
   startDate: string;
@@ -12,6 +14,8 @@ export type Profile = {
   goal: Goal | null;
   /** Read guided sessions aloud with the device voice. */
   voice: boolean;
+  /** What a guided session shows: breathing circle or sound waves. */
+  visual: Visual;
   onboarded: boolean;
 };
 
@@ -72,6 +76,7 @@ const freshProfile = (): Profile => ({
   path: '14',
   goal: null,
   voice: true,
+  visual: 'breath',
   onboarded: false,
 });
 

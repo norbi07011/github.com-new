@@ -1,11 +1,24 @@
 import * as Speech from 'expo-speech';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Text, View } from 'react-native';
+import { Animated, Easing, Pressable, Text, View } from 'react-native';
 import { Body, Button, Icon, ProgressBar, Sheet, Title } from '../components/ui';
-import { GuidedSession, sessionLength, stepLength } from '../data/guided';
-import { space, useTheme } from '../theme';
+import { Waves } from '../components/Waves';
+import { GuidedSession, sayLength, sessionLength, stepLength } from '../data/guided';
+import type { Visual } from '../storage';
+import { radius, space, useTheme } from '../theme';
 
-type Props = { session: GuidedSession; voice: boolean; onClose: () => void };
+type Props = {
+  session: GuidedSession;
+  voice: boolean;
+  visual: Visual;
+  onVisual: (v: Visual) => void;
+  onClose: () => void;
+};
+
+const visuals: { id: Visual; label: string }[] = [
+  { id: 'breath', label: 'Oddech' },
+  { id: 'waves', label: 'Fale' },
+];
 
 const stopVoice = () => {
   try {
@@ -16,7 +29,7 @@ const stopVoice = () => {
 };
 
 /** Voice-led session: one instruction, a pause to follow it, then the next. */
-export function GuidedModal({ session, voice, onClose }: Props) {
+export function GuidedModal({ session, voice, visual, onVisual, onClose }: Props) {
   const t = useTheme();
   const tint = t.tints.calm;
   const [index, setIndex] = useState(0);
@@ -97,6 +110,9 @@ export function GuidedModal({ session, voice, onClose }: Props) {
   };
 
   const scale = breath.interpolate({ inputRange: [0, 1], outputRange: [1, 1.35] });
+  // The bars are lively while the instruction is being read, calm in the pause.
+  const speaking = running && stepLength(step) - left < sayLength(step.say);
+  const level = !running ? 'idle' : speaking ? 'speak' : 'rest';
 
   return (
     <Sheet
@@ -121,20 +137,49 @@ export function GuidedModal({ session, voice, onClose }: Props) {
       }
     >
       <View style={{ alignItems: 'center', gap: space.xl }}>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          {visuals.map((v) => {
+            const on = v.id === visual;
+            return (
+              <Pressable
+                key={v.id}
+                accessibilityRole="button"
+                accessibilityLabel={`Widok: ${v.label}`}
+                accessibilityState={{ selected: on }}
+                onPress={() => onVisual(v.id)}
+                style={{
+                  backgroundColor: on ? tint.fg : t.card,
+                  borderRadius: radius.pill,
+                  paddingHorizontal: 16,
+                  paddingVertical: 8,
+                }}
+              >
+                <Text style={{ color: on ? t.card : t.text, fontWeight: '600' }}>{v.label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
         <View style={{ height: 220, alignItems: 'center', justifyContent: 'center' }}>
-          <Animated.View
-            style={{
-              width: 150,
-              height: 150,
-              borderRadius: 75,
-              backgroundColor: tint.fg,
-              opacity: 0.22,
-              transform: [{ scale }],
-            }}
-          />
-          <View style={{ position: 'absolute' }}>
-            <Icon name={done ? 'checkmark' : session.icon} size={44} color={tint.fg} />
-          </View>
+          {visual === 'waves' ? (
+            <Waves color={tint.fg} level={done ? 'idle' : level} />
+          ) : (
+            <>
+              <Animated.View
+                style={{
+                  width: 150,
+                  height: 150,
+                  borderRadius: 75,
+                  backgroundColor: tint.fg,
+                  opacity: 0.22,
+                  transform: [{ scale }],
+                }}
+              />
+              <View style={{ position: 'absolute' }}>
+                <Icon name={done ? 'checkmark' : session.icon} size={44} color={tint.fg} />
+              </View>
+            </>
+          )}
         </View>
 
         {!started ? (
