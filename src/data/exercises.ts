@@ -15,6 +15,8 @@ export type Exercise = {
   prompt?: PromptKind;
   /** Short steps shown during the exercise instead of a prompt. */
   steps?: string[];
+  /** The exercise is recorded with the microphone, in one take. */
+  record?: boolean;
 };
 
 export const moduleNames: Record<Module, string> = {
@@ -213,6 +215,16 @@ export const exercises: Exercise[] = [
     prompt: 'self',
   },
   {
+    id: 'D5',
+    module: 'D',
+    title: 'Nagranie bez powtórek',
+    short: 'Jedno podejście. Posłuchasz za tydzień.',
+    how: 'Opowiedz o temacie i nagraj to raz. Nie nagrywamy ponownie, nawet gdy zdanie wyjdzie niedoskonale.',
+    seconds: 180,
+    prompt: 'topic',
+    record: true,
+  },
+  {
     id: 'D6',
     module: 'D',
     title: 'Rozwijanie odpowiedzi',
@@ -242,7 +254,7 @@ const plans: Record<Path, Phase[]> = {
   '30': [
     { from: 1, to: 7, theme: 'Odblokowanie', ids: ['D1', 'D2', 'D3'] },
     { from: 8, to: 14, theme: 'Rozwijanie myśli', ids: ['B2', 'B3', 'D6', 'D2'] },
-    { from: 15, to: 21, theme: 'Mówienie o sobie', ids: ['D3', 'D1', 'B4', 'B6'] },
+    { from: 15, to: 21, theme: 'Mówienie o sobie', ids: ['D3', 'D5', 'B4', 'B6'] },
     { from: 22, to: 30, theme: 'Przeniesienie do rozmów', ids: ['B1', 'C1', 'C2', 'D6'] },
   ],
 };

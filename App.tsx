@@ -3,8 +3,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Icon } from './src/components/ui';
-import { Exercise, Path } from './src/data/exercises';
+import { Exercise, Path, exerciseById } from './src/data/exercises';
 import { GuidedSession, guidedById } from './src/data/guided';
+import { deleteRecording } from './src/recordingFiles';
 import { Calm } from './src/screens/Calm';
 import { GuidedModal } from './src/screens/GuidedModal';
 import { Journal } from './src/screens/Journal';
@@ -17,14 +18,17 @@ import { WeeklyModal } from './src/screens/WeeklyModal';
 import {
   Entry,
   Profile as ProfileData,
+  Sample,
   Weekly,
   clearAll,
   loadEntries,
   loadProfile,
+  loadSamples,
   loadWeekly,
   planDay,
   saveEntries,
   saveProfile,
+  saveSamples,
   saveWeekly,
   today,
 } from './src/storage';
@@ -46,17 +50,21 @@ export default function App() {
   const [profile, setProfile] = useState<ProfileData | null>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [weekly, setWeekly] = useState<Weekly[]>([]);
+  const [samples, setSamples] = useState<Sample[]>([]);
   const [exercise, setExercise] = useState<Exercise | null>(null);
   const [guided, setGuided] = useState<GuidedSession | null>(null);
   const [weeklyOpen, setWeeklyOpen] = useState(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   useEffect(() => {
-    Promise.all([loadProfile(), loadEntries(), loadWeekly()]).then(([p, e, w]) => {
-      setProfile(p);
-      setEntries(e);
-      setWeekly(w);
-    });
+    Promise.all([loadProfile(), loadEntries(), loadWeekly(), loadSamples()]).then(
+      ([p, e, w, s]) => {
+        setProfile(p);
+        setEntries(e);
+        setWeekly(w);
+        setSamples(s);
+      },
+    );
   }, []);
 
   const go = (id: TabId) => {
@@ -74,7 +82,14 @@ export default function App() {
     void saveEntries(next);
   };
 
+  const updateSamples = (next: Sample[]) => {
+    setSamples(next);
+    void saveSamples(next);
+  };
+
   const wipe = async () => {
+    await Promise.all(samples.map((s) => deleteRecording(s.ref).catch(() => {})));
+    setSamples([]);
     await clearAll();
     setEntries([]);
     setWeekly([]);
@@ -115,6 +130,14 @@ export default function App() {
             <Journal
               entries={entries}
               weekly={weekly}
+              samples={samples}
+              measureStart={profile.measureStart}
+              onDeleteSample={(id) => {
+                const gone = samples.find((s) => s.id === id);
+                if (gone) void deleteRecording(gone.ref).catch(() => {});
+                updateSamples(samples.filter((s) => s.id !== id));
+              }}
+              onRecordSample={() => setExercise(exerciseById('D5') ?? null)}
               onDelete={(id) => updateEntries(entries.filter((e) => e.id !== id))}
               onStartWeekly={() => setWeeklyOpen(true)}
             />
@@ -125,6 +148,7 @@ export default function App() {
               profile={profile}
               onStartPath={startPath}
               onVoice={(voice) => updateProfile({ ...profile, voice })}
+              onMeasureStart={(measureStart) => updateProfile({ ...profile, measureStart })}
               onClearAll={wipe}
             />
           )}
@@ -171,8 +195,14 @@ export default function App() {
             exercise={exercise}
             allowDeep={planDay(profile.startDate) >= 15}
             onClose={() => setExercise(null)}
-            onSave={(e) => {
+            onSave={(e, recorded) => {
               updateEntries([...entries, e]);
+              if (recorded) {
+                updateSamples([
+                  ...samples,
+                  { id: e.id, date: e.date, exerciseId: e.exerciseId, ...recorded },
+                ]);
+              }
               setExercise(null);
             }}
           />

@@ -4,19 +4,19 @@ Aplikacja do treningu komunikacji i rozumienia siebie. Jeden kod działa na Andr
 
 Obecna wersja jest budowana dla jednej osoby — autora. Dopiero po sprawdzeniu, że program działa, trafi do innych.
 
-## Co jest w wersji 0.2
+## Co jest w wersji 0.3
 
 | Zakładka | Co robi |
 | --- | --- |
 | Dziś | Karty ćwiczeń na bieżący dzień planu (14 lub 30 dni), rozgrzewka, wskazówka dnia |
 | Spokój | Sesje prowadzone głosem telefonu: rozgrzewka, spokojny oddech, trzy minuty uważności |
-| Dziennik | Zmiana napięcia po ćwiczeniach, ranking ćwiczeń, cotygodniowa samoocena w sześciu wymiarach |
+| Dziennik | Zmiana napięcia po ćwiczeniach, ranking ćwiczeń, nagrania głosu z odsłuchem, cotygodniowa samoocena w sześciu wymiarach |
 | Wiedza | Kompendium (rozdziały 00–05) w rozwijanych sekcjach, dostępne bez internetu |
-| Profil | Zmiana planu, głos w sesjach, usunięcie danych, numery pomocowe |
+| Profil | Zmiana planu, głos w sesjach, pomiar startu (domyślnie wyłączony), usunięcie danych, numery pomocowe |
 
 Każde ćwiczenie otwiera się w osobnym oknie i prowadzi krok po kroku: opis, napięcie przed, ćwiczenie z minutnikiem i losowym tematem, napięcie po, jedno zdanie do dziennika.
 
-Wszystkie dane zostają na urządzeniu. Aplikacja niczego nie wysyła i nie ma kont użytkowników.
+Wszystkie dane, także nagrania głosu, zostają na urządzeniu. Aplikacja niczego nie wysyła i nie ma kont użytkowników.
 
 Aplikacja nie diagnozuje i nie zastępuje logopedy, psychologa ani lekarza.
 
@@ -54,4 +54,4 @@ npm start
 
 ## Dalsze kroki
 
-Kolejne wersje opisuje [plan rozbudowy](docs/projekt/plan-rozbudowy.md). Najbliższa, 0.3, dodaje nagrywanie dźwięku i próbkę tygodniową.
+Kolejne wersje opisuje [plan rozbudowy](docs/projekt/plan-rozbudowy.md). Najbliższa, 0.4, dodaje bit do freestyle'u, tryb spacerowy i własne nagrania w sesjach prowadzonych.

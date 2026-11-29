@@ -9,10 +9,11 @@ type Props = {
   profile: ProfileData;
   onStartPath: (path: Path) => void;
   onVoice: (on: boolean) => void;
+  onMeasureStart: (on: boolean) => void;
   onClearAll: () => void;
 };
 
-export function Profile({ profile, onStartPath, onVoice, onClearAll }: Props) {
+export function Profile({ profile, onStartPath, onVoice, onMeasureStart, onClearAll }: Props) {
   const t = useTheme();
   // Two-step confirmation instead of a system dialog, so it behaves the
   // same on phones and in the browser.
@@ -77,6 +78,22 @@ export function Profile({ profile, onStartPath, onVoice, onClearAll }: Props) {
         />
       </Card>
 
+      <Card style={{ flexDirection: 'row', alignItems: 'center', gap: space.m }}>
+        <Icon name="timer-outline" color={t.accent} />
+        <View style={{ flex: 1 }}>
+          <Heading>Pomiar startu</Heading>
+          <Body muted>
+            W nagraniach pokazuje czas do pierwszego dźwięku. Wyłącz, jeśli dodaje presji.
+          </Body>
+        </View>
+        <Switch
+          accessibilityLabel="Pomiar startu"
+          value={profile.measureStart}
+          onValueChange={onMeasureStart}
+          trackColor={{ true: t.accent, false: t.border }}
+        />
+      </Card>
+
       <Card>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.s }}>
           <Icon name="lock-closed-outline" color={t.accent} />
@@ -85,7 +102,7 @@ export function Profile({ profile, onStartPath, onVoice, onClearAll }: Props) {
         <Body muted>Zapisane tylko na tym urządzeniu. Aplikacja niczego nie wysyła.</Body>
         {confirmClear ? (
           <>
-            <Body>Usunąć dziennik, samooceny i postęp planu? Tego nie da się cofnąć.</Body>
+            <Body>Usunąć dziennik, samooceny, nagrania i postęp planu? Tego nie da się cofnąć.</Body>
             <Button
               kind="danger"
               label="Tak, usuń wszystko"

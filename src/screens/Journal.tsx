@@ -1,12 +1,17 @@
 import { Pressable, Text, View } from 'react-native';
+import { PlayButton } from '../components/PlayButton';
 import { Body, Button, Card, Heading, Icon, Title } from '../components/ui';
 import { exerciseById } from '../data/exercises';
-import { Entry, Weekly, daysBetween, today, weeklyDimensions } from '../storage';
+import { Entry, Sample, Weekly, daysBetween, today, weeklyDimensions } from '../storage';
 import { radius, space, useTheme } from '../theme';
 
 type Props = {
   entries: Entry[];
   weekly: Weekly[];
+  samples: Sample[];
+  measureStart: boolean;
+  onDeleteSample: (id: string) => void;
+  onRecordSample: () => void;
   onDelete: (id: string) => void;
   onStartWeekly: () => void;
 };
@@ -18,7 +23,18 @@ const plural = (n: number, one: string, few: string, many: string) =>
   n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
 const signed = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
 
-export function Journal({ entries, weekly, onDelete, onStartWeekly }: Props) {
+const seconds = (ms: number) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
+
+export function Journal({
+  entries,
+  weekly,
+  samples,
+  measureStart,
+  onDelete,
+  onStartWeekly,
+  onDeleteSample,
+  onRecordSample,
+}: Props) {
   const t = useTheme();
   const last = weekly[weekly.length - 1];
   const prev = weekly[weekly.length - 2];
@@ -72,6 +88,71 @@ export function Journal({ entries, weekly, onDelete, onStartWeekly }: Props) {
     </Card>
   );
 
+  const newestFirst = [...samples].reverse();
+  const timed = samples.filter((x) => x.firstWordMs !== null).map((x) => x.firstWordMs as number);
+  const half = Math.floor(timed.length / 2);
+
+  const samplesCard = (
+    <Card>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.s }}>
+        <Icon name="mic-outline" color={t.accent} />
+        <Heading>Nagrania</Heading>
+      </View>
+      {samples.length === 0 ? (
+        <Body muted>Jedna próbka w tygodniu. Za miesiąc usłyszysz różnicę.</Body>
+      ) : (
+        <>
+          {newestFirst.map((x, i) => {
+            const tag =
+              samples.length > 1 && i === 0
+                ? 'Ostatnie'
+                : samples.length > 1 && i === newestFirst.length - 1
+                  ? 'Pierwsze'
+                  : null;
+            return (
+              <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', gap: space.s }}>
+                <PlayButton recordingRef={x.ref} label={`nagranie z ${x.date}`} />
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: t.text, fontSize: 16, fontWeight: '600' }}>
+                    {x.date}
+                    {tag ? ` · ${tag}` : ''}
+                  </Text>
+                  <Text style={{ color: t.muted, fontSize: 13 }}>
+                    {Math.floor(x.seconds / 60)}:{String(x.seconds % 60).padStart(2, '0')}
+                    {measureStart && x.firstWordMs !== null
+                      ? ` · start po ${seconds(x.firstWordMs)}`
+                      : ''}
+                  </Text>
+                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Usuń nagranie z ${x.date}`}
+                  hitSlop={12}
+                  onPress={() => onDeleteSample(x.id)}
+                >
+                  <Icon name="trash-outline" size={20} color={t.muted} />
+                </Pressable>
+              </View>
+            );
+          })}
+          <Body muted>Słuchaj całości. Nie licz potknięć.</Body>
+          {measureStart && timed.length >= 6 ? (
+            <Body muted>
+              Start: wcześniej średnio {seconds(avg(timed.slice(0, half)))}, ostatnio{' '}
+              {seconds(avg(timed.slice(half)))}.
+            </Body>
+          ) : null}
+        </>
+      )}
+      <Button
+        kind={samples.length ? 'secondary' : 'primary'}
+        icon="mic"
+        label="Nagraj próbkę"
+        onPress={onRecordSample}
+      />
+    </Card>
+  );
+
   if (entries.length === 0) {
     return (
       <View style={{ gap: space.l }}>
@@ -83,6 +164,7 @@ export function Journal({ entries, weekly, onDelete, onStartWeekly }: Props) {
             Po pierwszym ćwiczeniu zobaczysz tu swoje wpisy.
           </Body>
         </Card>
+        {samplesCard}
         {weeklyCard}
       </View>
     );
@@ -142,6 +224,8 @@ export function Journal({ entries, weekly, onDelete, onStartWeekly }: Props) {
         ))}
         {entries.length < 5 ? <Body muted>To dopiero początek — za mało wpisów na wnioski.</Body> : null}
       </Card>
+
+      {samplesCard}
 
       {weeklyCard}
 

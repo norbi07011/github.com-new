@@ -16,6 +16,8 @@ export type Profile = {
   voice: boolean;
   /** What a guided session shows: breathing circle or sound waves. */
   visual: Visual;
+  /** Show the time from start to first sound in recordings. Off by default. */
+  measureStart: boolean;
   onboarded: boolean;
 };
 
@@ -28,6 +30,17 @@ export type Entry = {
   before: number;
   after: number;
   note: string;
+};
+
+/** One saved voice recording. The audio itself lives in recordingFiles. */
+export type Sample = {
+  id: string;
+  date: string;
+  exerciseId: string;
+  seconds: number;
+  /** Milliseconds from pressing record to the first sound, if it was heard. */
+  firstWordMs: number | null;
+  ref: string;
 };
 
 export const weeklyDimensions = [
@@ -46,6 +59,7 @@ export type Weekly = { id: string; date: string; scores: Record<WeeklyId, number
 const PROFILE_KEY = 'hi.profile.v1';
 const ENTRIES_KEY = 'hi.entries.v1';
 const WEEKLY_KEY = 'hi.weekly.v1';
+const SAMPLES_KEY = 'hi.samples.v1';
 
 export function today(): string {
   const d = new Date();
@@ -77,6 +91,7 @@ const freshProfile = (): Profile => ({
   goal: null,
   voice: true,
   visual: 'breath',
+  measureStart: false,
   onboarded: false,
 });
 
@@ -94,4 +109,8 @@ export const saveEntries = (e: Entry[]) => AsyncStorage.setItem(ENTRIES_KEY, JSO
 export const loadWeekly = () => read<Weekly[]>(WEEKLY_KEY, []);
 export const saveWeekly = (w: Weekly[]) => AsyncStorage.setItem(WEEKLY_KEY, JSON.stringify(w));
 
-export const clearAll = () => AsyncStorage.multiRemove([PROFILE_KEY, ENTRIES_KEY, WEEKLY_KEY]);
+export const loadSamples = () => read<Sample[]>(SAMPLES_KEY, []);
+export const saveSamples = (s: Sample[]) => AsyncStorage.setItem(SAMPLES_KEY, JSON.stringify(s));
+
+export const clearAll = () =>
+  AsyncStorage.multiRemove([PROFILE_KEY, ENTRIES_KEY, WEEKLY_KEY, SAMPLES_KEY]);

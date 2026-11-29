@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, Text, TextInput, Vibration, View } from 'react-native';
+import { Recorded, RecordingRun } from '../components/RecordingRun';
 import { Body, Button, Dots, Icon, Label, Scale, Sheet, Title } from '../components/ui';
 import { Exercise, moduleIcons, moduleNames } from '../data/exercises';
 import { Depth, depthNames, nextPrompt, promptLabels } from '../data/prompts';
@@ -16,7 +17,7 @@ type Props = {
   /** Deep self-questions unlock in the third week. */
   allowDeep: boolean;
   onClose: () => void;
-  onSave: (e: Entry) => void;
+  onSave: (e: Entry, recorded: Recorded | null) => void;
 };
 
 /** One exercise, one thing per screen: intro → tension → exercise → tension → note. */
@@ -31,6 +32,7 @@ export function SessionModal({ exercise, allowDeep, onClose, onSave }: Props) {
   const [prompt, setPrompt] = useState(() =>
     exercise.prompt ? nextPrompt(exercise.prompt, 'light') : '',
   );
+  const [recorded, setRecorded] = useState<Recorded | null>(null);
   const [left, setLeft] = useState(exercise.seconds);
   const [running, setRunning] = useState(false);
   const endsAt = useRef(0);
@@ -66,19 +68,22 @@ export function SessionModal({ exercise, allowDeep, onClose, onSave }: Props) {
   };
 
   const save = () =>
-    onSave({
-      id: `${Date.now()}`,
-      date: today(),
-      exerciseId: exercise.id,
-      before: before ?? 0,
-      after: after ?? 0,
-      note: note.trim(),
-    });
+    onSave(
+      {
+        id: `${Date.now()}`,
+        date: today(),
+        exerciseId: exercise.id,
+        before: before ?? 0,
+        after: after ?? 0,
+        note: note.trim(),
+      },
+      recorded,
+    );
 
   const footer =
     step === 'intro' ? (
       <Button label="Zaczynam" onPress={() => setStep('before')} />
-    ) : step === 'run' ? (
+    ) : step === 'run' && exercise.record ? null : step === 'run' ? (
       <>
         <Button
           label={running ? 'Pauza' : left === exercise.seconds ? 'Start' : 'Wznów'}
@@ -219,6 +224,16 @@ export function SessionModal({ exercise, allowDeep, onClose, onSave }: Props) {
             </View>
           ) : null}
 
+          {exercise.record ? (
+            <RecordingRun
+              seconds={exercise.seconds}
+              color={tint.fg}
+              onDone={(r) => {
+                setRecorded(r);
+                setStep('after');
+              }}
+            />
+          ) : (
           <Text
             accessibilityLabel={`Pozostało ${mmss(left)}`}
             style={{
@@ -230,6 +245,7 @@ export function SessionModal({ exercise, allowDeep, onClose, onSave }: Props) {
           >
             {mmss(left)}
           </Text>
+          )}
         </View>
       )}
 
