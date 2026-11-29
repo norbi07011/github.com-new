@@ -342,3 +342,17 @@ Sesja „Rozmowa ze sobą” ma już nagrany głos: 12 klipów wygenerowanych w 
 - Koszt: 544 znaki z darmowego limitu 10 000 znaków miesięcznie na koncie właściciela. Bez opłat.
 - Pliki: `assets/audio/talk/01.mp3`–`12.mp3`, razem około 0,7 MB.
 - Ograniczenie: darmowy plan ElevenLabs według mojej wiedzy nie daje licencji komercyjnej i wymaga podania źródła. To wystarcza do własnych testów. Przed wypuszczeniem aplikacji dla ludzi trzeba sprawdzić aktualne warunki i albo przejść na płatny plan, albo nagrać głos samodzielnie. Niesprawdzone w tej sesji.
+
+### Głos i podkład — druga wersja
+
+Właściciel odrzucił męski głos „Kamil”: nie pasował do medytacji.
+
+**Głos.** Sesja „Rozmowa ze sobą” jest nagrana kobiecym głosem „Magda” (ElevenLabs, model v4), w jednym podejściu, z poleceniami „mów miękko” i „mów powoli” oraz pauzą po każdym kroku. Nagranie trwa 64 sekundy (poprzednie: około 30) i zostało pocięte na 12 klipów według czasów słów z darmowej transkrypcji. Koszt: 1 092 znaki z darmowego limitu.
+
+Jedno podejście czy osobne nagrania: cena zależy od liczby znaków, więc jest podobna. Jedno podejście daje równy ton i tempo w całej sesji; znaczniki poleceń też liczą się do znaków.
+
+**„Częstotliwość głosu”.** Sprawdzone w wyszukiwarce: w badaniu z 2006 r. głos, który w trakcie sesji stawał się niższy, cichszy i wolniejszy, uczestniczki oceniały jako bardziej sprzyjający relaksacji. Inne omówienia wskazują, że najsilniej działa tempo, a sama wysokość głosu słabiej. Nie ma dowodów na jedną „właściwą” częstotliwość. Wniosek dla nas: wolne tempo, miękka barwa, pauzy.
+
+**Podkład.** Trzy własne, wygenerowane kodem podkłady stereo po 48 sekund, zapętlone bez przerwy: „Ciepły” (powoli zmieniające się akordy), „Fale morza” (szum falujący co kilka sekund) i „Dzwonki” (cichy podkład z rzadkimi dzwonkami). Wybiera się je w oknie sesji przed startem; jest też „Cisza”. Skrypt: `scripts/make-ambient.mjs`.
+
+Do poprawy później: pliki są w formacie WAV (około 4 MB każdy), bo skompresowane formaty zostawiają słyszalną przerwę w pętli. Przed wydaniem aplikacji warto dodać płynne przejście między końcem a początkiem i przejść na mniejsze pliki.

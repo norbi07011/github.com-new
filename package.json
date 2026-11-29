@@ -29,7 +29,7 @@
     "web": "expo start --web",
     "content": "node scripts/build-content.mjs",
     "typecheck": "tsc --noEmit",
-    "pad": "node scripts/make-pad.mjs"
+    "ambient": "node scripts/make-ambient.mjs"
   },
   "private": true
 }

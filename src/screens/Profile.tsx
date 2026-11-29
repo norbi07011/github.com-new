@@ -10,7 +10,6 @@ type Props = {
   onStartPath: (path: Path) => void;
   onVoice: (on: boolean) => void;
   onMeasureStart: (on: boolean) => void;
-  onMusic: (on: boolean) => void;
   onClearAll: () => void;
 };
 
@@ -19,7 +18,6 @@ export function Profile({
   onStartPath,
   onVoice,
   onMeasureStart,
-  onMusic,
   onClearAll,
 }: Props) {
   const t = useTheme();
@@ -82,20 +80,6 @@ export function Profile({
           accessibilityLabel="Głos w sesjach"
           value={profile.voice}
           onValueChange={onVoice}
-          trackColor={{ true: t.accent, false: t.border }}
-        />
-      </Card>
-
-      <Card style={{ flexDirection: 'row', alignItems: 'center', gap: space.m }}>
-        <Icon name="musical-notes-outline" color={t.accent} />
-        <View style={{ flex: 1 }}>
-          <Heading>Podkład w sesjach</Heading>
-          <Body muted>Cichy, spokojny dźwięk w tle.</Body>
-        </View>
-        <Switch
-          accessibilityLabel="Podkład w sesjach"
-          value={profile.music}
-          onValueChange={onMusic}
           trackColor={{ true: t.accent, false: t.border }}
         />
       </Card>

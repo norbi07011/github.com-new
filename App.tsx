@@ -149,7 +149,6 @@ export default function App() {
               onStartPath={startPath}
               onVoice={(voice) => updateProfile({ ...profile, voice })}
               onMeasureStart={(measureStart) => updateProfile({ ...profile, measureStart })}
-              onMusic={(music) => updateProfile({ ...profile, music })}
               onClearAll={wipe}
             />
           )}
@@ -214,7 +213,8 @@ export default function App() {
             key={guided.id}
             session={guided}
             voice={profile.voice}
-            music={profile.music}
+            sound={profile.sound}
+            onSound={(sound) => updateProfile({ ...profile, sound })}
             visual={profile.visual}
             onVisual={(visual) => updateProfile({ ...profile, visual })}
             onClose={() => setGuided(null)}

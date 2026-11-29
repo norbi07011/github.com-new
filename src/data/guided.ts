@@ -76,25 +76,92 @@ export const guidedSessions: GuidedSession[] = [
 
 // A longer session built around questions: the voice asks, the background
 // sound carries the pause, the listener answers aloud or in thought.
-// The voice clips were generated with ElevenLabs (voice "Kamil"), one per step.
+// The voice was generated with ElevenLabs (voice "Magda") as one continuous take,
+// with directions to speak softly and slowly, then cut into one clip per step.
 guidedSessions.push({
   id: 'talk',
   title: 'Rozmowa ze sobą',
   short: 'Pytanie, cisza, twoja odpowiedź.',
   icon: 'chatbubbles-outline',
   steps: [
-    { say: 'Usiądź wygodnie. Przez kilka minut porozmawiasz ze sobą.', pause: 6, audio: require('../../assets/audio/talk/01.mp3'), audioSeconds: 3.02 },
-    { say: 'Wdech nosem. Długi wydech ustami.', pause: 10, audio: require('../../assets/audio/talk/02.mp3'), audioSeconds: 2.09 },
-    { say: 'Jeszcze raz. Wdech. I spokojny wydech.', pause: 10, audio: require('../../assets/audio/talk/03.mp3'), audioSeconds: 2.28 },
-    { say: 'Zadam kilka pytań. Odpowiadaj na głos albo w myślach. Nie ma złych odpowiedzi.', pause: 5, audio: require('../../assets/audio/talk/04.mp3'), audioSeconds: 4.37 },
-    { say: 'Pierwsze pytanie. Jak się teraz czujesz? Opisz to kilkoma słowami.', pause: 40, answer: true, audio: require('../../assets/audio/talk/05.mp3'), audioSeconds: 3.62 },
-    { say: 'Gdzie w ciele to czujesz?', pause: 30, answer: true, audio: require('../../assets/audio/talk/06.mp3'), audioSeconds: 1.35 },
-    { say: 'Co dziś było dla ciebie dobre? Nawet coś małego.', pause: 45, answer: true, audio: require('../../assets/audio/talk/07.mp3'), audioSeconds: 2.69 },
-    { say: 'Co dziś było trudne?', pause: 45, answer: true, audio: require('../../assets/audio/talk/08.mp3'), audioSeconds: 1.35 },
-    { say: 'Czego teraz potrzebujesz?', pause: 45, answer: true, audio: require('../../assets/audio/talk/09.mp3'), audioSeconds: 1.44 },
-    { say: 'Jedna mała rzecz, którą możesz dla siebie zrobić jeszcze dziś.', pause: 40, answer: true, audio: require('../../assets/audio/talk/10.mp3'), audioSeconds: 3.11 },
-    { say: 'Wróć do oddechu. Wdech. I długi wydech.', pause: 12, audio: require('../../assets/audio/talk/11.mp3'), audioSeconds: 2.37 },
-    { say: 'Zauważ, jak się teraz czujesz. Dziękuję za tę rozmowę.', pause: 6, audio: require('../../assets/audio/talk/12.mp3'), audioSeconds: 2.88 },
+    {
+      say: 'Usiądź wygodnie… i pozwól ciału odpocząć. Przez kilka minut porozmawiasz ze sobą.',
+      pause: 5,
+      audio: require('../../assets/audio/talk/01.mp3'),
+      audioSeconds: 6.87,
+    },
+    {
+      say: 'Weź spokojny wdech nosem… i powoli wypuść powietrze ustami.',
+      pause: 10,
+      audio: require('../../assets/audio/talk/02.mp3'),
+      audioSeconds: 6.19,
+    },
+    {
+      say: 'Jeszcze raz. Wdech… i długi, miękki wydech.',
+      pause: 10,
+      audio: require('../../assets/audio/talk/03.mp3'),
+      audioSeconds: 5.69,
+    },
+    {
+      say: 'Za chwilę zadam ci kilka pytań. Odpowiadaj na głos… albo w myślach. Nie ma złych odpowiedzi.',
+      pause: 4,
+      audio: require('../../assets/audio/talk/04.mp3'),
+      audioSeconds: 7.11,
+    },
+    {
+      say: 'Pierwsze pytanie. Jak się teraz czujesz?… Opisz to kilkoma słowami.',
+      pause: 40,
+      answer: true,
+      audio: require('../../assets/audio/talk/05.mp3'),
+      audioSeconds: 5.38,
+    },
+    {
+      say: 'Dobrze. A gdzie w ciele to czujesz?',
+      pause: 30,
+      answer: true,
+      audio: require('../../assets/audio/talk/06.mp3'),
+      audioSeconds: 3.29,
+    },
+    {
+      say: 'Pomyśl o dzisiejszym dniu. Co było dla ciebie dobre?… Nawet coś małego.',
+      pause: 45,
+      answer: true,
+      audio: require('../../assets/audio/talk/07.mp3'),
+      audioSeconds: 5.41,
+    },
+    {
+      say: 'A co było dziś trudne?… Powiedz to tak, jak jest.',
+      pause: 45,
+      answer: true,
+      audio: require('../../assets/audio/talk/08.mp3'),
+      audioSeconds: 4.15,
+    },
+    {
+      say: 'Zatrzymaj się na chwilę. Czego teraz potrzebujesz?',
+      pause: 45,
+      answer: true,
+      audio: require('../../assets/audio/talk/09.mp3'),
+      audioSeconds: 3.97,
+    },
+    {
+      say: 'I ostatnie pytanie. Jaką jedną, małą rzecz możesz dziś zrobić dla siebie?',
+      pause: 40,
+      answer: true,
+      audio: require('../../assets/audio/talk/10.mp3'),
+      audioSeconds: 5.98,
+    },
+    {
+      say: 'Wróć teraz do oddechu. Wdech… i długi wydech.',
+      pause: 12,
+      audio: require('../../assets/audio/talk/11.mp3'),
+      audioSeconds: 5.15,
+    },
+    {
+      say: 'Zauważ, jak się teraz czujesz… Dziękuję ci za tę rozmowę.',
+      pause: 5,
+      audio: require('../../assets/audio/talk/12.mp3'),
+      audioSeconds: 4.94,
+    },
   ],
 });
 

@@ -7,6 +7,8 @@ export type Goal = 'speaking' | 'freestyle' | 'emotions' | 'conversations' | 'al
 
 export type Visual = 'breath' | 'waves';
 
+export type Sound = 'warm' | 'waves' | 'bells' | 'off';
+
 export type Profile = {
   /** Local calendar date (YYYY-MM-DD) on which the current path started. */
   startDate: string;
@@ -16,8 +18,8 @@ export type Profile = {
   voice: boolean;
   /** What a guided session shows: breathing circle or sound waves. */
   visual: Visual;
-  /** Play the soft background sound in guided sessions. */
-  music: boolean;
+  /** Background sound in guided sessions. */
+  sound: Sound;
   /** Show the time from start to first sound in recordings. Off by default. */
   measureStart: boolean;
   onboarded: boolean;
@@ -93,7 +95,7 @@ const freshProfile = (): Profile => ({
   goal: null,
   voice: true,
   visual: 'breath',
-  music: true,
+  sound: 'warm',
   measureStart: false,
   onboarded: false,
 });

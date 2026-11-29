@@ -38,7 +38,7 @@ npm start
 | --- | --- |
 | `npm run typecheck` | Sprawdzenie typów |
 | `npm run content` | Przebudowanie treści biblioteki po zmianie plików w `docs/kompendium` |
-| `npm run pad` | Wygenerowanie podkładu dźwiękowego do sesji |
+| `npm run ambient` | Wygenerowanie trzech podkładów dźwiękowych do sesji |
 | `npx expo export --platform web` | Statyczna wersja webowa w katalogu `dist` |
 
 ## Struktura
