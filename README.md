@@ -2,16 +2,19 @@
 
 Aplikacja do treningu komunikacji i rozumienia siebie. Jeden kod działa na Androidzie, iOS i w przeglądarce (Expo / React Native).
 
-Wersja 0.1 jest budowana dla jednej osoby — autora. Dopiero po sprawdzeniu, że program działa, trafi do innych.
+Obecna wersja jest budowana dla jednej osoby — autora. Dopiero po sprawdzeniu, że program działa, trafi do innych.
 
-## Co jest w wersji 0.1
+## Co jest w wersji 0.2
 
-| Ekran | Co robi |
+| Zakładka | Co robi |
 | --- | --- |
-| Dziś | Ćwiczenia na bieżący dzień planu 14 dni, minutnik, ocena napięcia przed i po |
-| Dziennik | Lista wpisów i zestawienie, które ćwiczenia obniżają napięcie |
-| Biblioteka | Kompendium (rozdziały 00–05) dostępne bez internetu |
-| Profil | Restart planu, usunięcie danych, numery pomocowe |
+| Dziś | Karty ćwiczeń na bieżący dzień planu (14 lub 30 dni), rozgrzewka, wskazówka dnia |
+| Spokój | Sesje prowadzone głosem telefonu: rozgrzewka, spokojny oddech, trzy minuty uważności |
+| Dziennik | Zmiana napięcia po ćwiczeniach, ranking ćwiczeń, cotygodniowa samoocena w sześciu wymiarach |
+| Wiedza | Kompendium (rozdziały 00–05) w rozwijanych sekcjach, dostępne bez internetu |
+| Profil | Zmiana planu, głos w sesjach, usunięcie danych, numery pomocowe |
+
+Każde ćwiczenie otwiera się w osobnym oknie i prowadzi krok po kroku: opis, napięcie przed, ćwiczenie z minutnikiem i losowym tematem, napięcie po, jedno zdanie do dziennika.
 
 Wszystkie dane zostają na urządzeniu. Aplikacja niczego nie wysyła i nie ma kont użytkowników.
 
@@ -42,8 +45,8 @@ npm start
 | Ścieżka | Zawartość |
 | --- | --- |
 | `App.tsx` | Zakładki i stan aplikacji |
-| `src/screens` | Ekrany: Dziś, Dziennik, Biblioteka, Profil |
-| `src/data/exercises.ts` | Ćwiczenia modułów A–C i plan 14 dni |
+| `src/screens` | Zakładki oraz okna: trening, sesja prowadzona, samoocena, pierwsze uruchomienie |
+| `src/data` | Ćwiczenia modułów A–D, plany 14 i 30 dni, zestawy tematów, scenariusze sesji prowadzonych |
 | `src/storage.ts` | Zapis lokalny (profil, wpisy) |
 | `src/content/chapters.ts` | Treść kompendium generowana z `docs/kompendium` |
 | `docs/` | Kompendium, plan 90 dni, biblioteka źródeł, plany YouTube i specyfikacja aplikacji |
@@ -51,4 +54,4 @@ npm start
 
 ## Dalsze kroki
 
-Kolejne wersje opisuje [plan rozbudowy](docs/projekt/plan-rozbudowy.md). Najbliższa, 0.2, dodaje moduł freestyle i spontanicznego mówienia oraz plan 30 dni.
+Kolejne wersje opisuje [plan rozbudowy](docs/projekt/plan-rozbudowy.md). Najbliższa, 0.3, dodaje nagrywanie dźwięku i próbkę tygodniową.

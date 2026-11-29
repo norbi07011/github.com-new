@@ -1,10 +1,18 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { Path } from './data/exercises';
 
 // Everything stays on the device. Nothing in this file talks to a network.
 
+export type Goal = 'speaking' | 'freestyle' | 'emotions' | 'conversations' | 'all';
+
 export type Profile = {
-  /** Local calendar date (YYYY-MM-DD) on which the 14-day plan started. */
+  /** Local calendar date (YYYY-MM-DD) on which the current path started. */
   startDate: string;
+  path: Path;
+  goal: Goal | null;
+  /** Read guided sessions aloud with the device voice. */
+  voice: boolean;
+  onboarded: boolean;
 };
 
 export type Entry = {
@@ -18,8 +26,22 @@ export type Entry = {
   note: string;
 };
 
+export const weeklyDimensions = [
+  { id: 'start', title: 'Start', question: 'Jak łatwo było mi zacząć mówić?' },
+  { id: 'flow', title: 'Ciągłość', question: 'Jak rzadko cofałem się, żeby poprawić zdanie?' },
+  { id: 'links', title: 'Skojarzenia', question: 'Jak łatwo przechodziłem do kolejnych myśli?' },
+  { id: 'courage', title: 'Odwaga', question: 'Jak swobodnie mówiłem to, co naprawdę myślę?' },
+  { id: 'depth', title: 'Rozwijanie', question: 'Jak długo potrafiłem wyjaśniać jedną myśl?' },
+  { id: 'natural', title: 'Naturalność', question: 'Jak rzadko układałem zdanie w głowie przed powiedzeniem?' },
+] as const;
+
+export type WeeklyId = (typeof weeklyDimensions)[number]['id'];
+
+export type Weekly = { id: string; date: string; scores: Record<WeeklyId, number> };
+
 const PROFILE_KEY = 'hi.profile.v1';
 const ENTRIES_KEY = 'hi.entries.v1';
+const WEEKLY_KEY = 'hi.weekly.v1';
 
 export function today(): string {
   const d = new Date();
@@ -27,11 +49,14 @@ export function today(): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-/** 1-based plan day for the given start date. */
-export function planDay(startDate: string, now: string = today()): number {
-  const ms = Date.parse(`${now}T00:00:00`) - Date.parse(`${startDate}T00:00:00`);
-  return Math.max(1, Math.round(ms / 86_400_000) + 1);
+/** Whole days from one local calendar date to another. */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T00:00:00`) - Date.parse(`${from}T00:00:00`)) / 86_400_000);
 }
+
+/** 1-based plan day for the given start date. */
+export const planDay = (startDate: string, now: string = today()) =>
+  Math.max(1, daysBetween(startDate, now) + 1);
 
 async function read<T>(key: string, fallback: T): Promise<T> {
   try {
@@ -42,18 +67,26 @@ async function read<T>(key: string, fallback: T): Promise<T> {
   }
 }
 
+const freshProfile = (): Profile => ({
+  startDate: today(),
+  path: '14',
+  goal: null,
+  voice: true,
+  onboarded: false,
+});
+
 export async function loadProfile(): Promise<Profile> {
-  const stored = await read<Profile | null>(PROFILE_KEY, null);
-  if (stored?.startDate) return stored;
-  const fresh = { startDate: today() };
-  await saveProfile(fresh);
-  return fresh;
+  const stored = await read<Partial<Profile> | null>(PROFILE_KEY, null);
+  // Profiles saved by version 0.1 only have startDate; fill in the rest.
+  return { ...freshProfile(), ...(stored ?? {}) };
 }
 
 export const saveProfile = (p: Profile) => AsyncStorage.setItem(PROFILE_KEY, JSON.stringify(p));
 
 export const loadEntries = () => read<Entry[]>(ENTRIES_KEY, []);
-
 export const saveEntries = (e: Entry[]) => AsyncStorage.setItem(ENTRIES_KEY, JSON.stringify(e));
 
-export const clearAll = () => AsyncStorage.multiRemove([PROFILE_KEY, ENTRIES_KEY]);
+export const loadWeekly = () => read<Weekly[]>(WEEKLY_KEY, []);
+export const saveWeekly = (w: Weekly[]) => AsyncStorage.setItem(WEEKLY_KEY, JSON.stringify(w));
+
+export const clearAll = () => AsyncStorage.multiRemove([PROFILE_KEY, ENTRIES_KEY, WEEKLY_KEY]);

@@ -133,7 +133,7 @@ Ryzyko: sam pomiar może podnosić presję. Jeśli po dwóch tygodniach własneg
 
 | Wersja | Zakres | Warunek przejścia dalej |
 | --- | --- | --- |
-| 0.2 | Moduł D bez dźwięku: ćwiczenia D1–D3 i D6, zestawy podpowiedzi, plan 30 dni, wybór celu, rozgrzewka, samoocena tygodniowa | Tydzień własnego używania |
+| 0.2 — zrobione | Moduł D bez dźwięku: ćwiczenia D1–D3 i D6, zestawy podpowiedzi, plan 30 dni, wybór celu, rozgrzewka, samoocena tygodniowa; nowy wygląd z kartami i treningiem w osobnym oknie; sesje prowadzone głosem systemowym | Tydzień własnego używania |
 | 0.3 | Nagrywanie dźwięku, D5, próbka tygodniowa z porównaniem, opcjonalny czas do pierwszego słowa | Sprawdzenie, czy pomiar nie podnosi napięcia |
 | 0.4 | Bit i metronom, D4 w trybach z rymami i bez, D7 spacer z podpowiedziami głosowymi | — |
 | 0.5 | Drabina sytuacji, zadania w prawdziwym życiu, przypomnienia, eksport dla specjalisty, plik instalacyjny na Androida | Decyzja, czy aplikacja jest gotowa dla pierwszych testerów |
