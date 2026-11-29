@@ -47,10 +47,8 @@ npm start
 | `src/storage.ts` | Zapis lokalny (profil, wpisy) |
 | `src/content/chapters.ts` | Treść kompendium generowana z `docs/kompendium` |
 | `docs/` | Kompendium, plan 90 dni, biblioteka źródeł, plany YouTube i specyfikacja aplikacji |
+| `docs/projekt/plan-rozbudowy.md` | Plan rozbudowy: moduł freestyle, pomiar postępów, kolejne wersje |
 
 ## Dalsze kroki
 
-1. Dwa tygodnie własnego używania i poprawki na podstawie dziennika.
-2. Laboratorium emocji i dziennik ABC (moduły wersji 2 ze specyfikacji w `docs/projekt/aplikacja.md`).
-3. Plik instalacyjny na Androida (EAS Build) i wersja testowa na iOS.
-4. Trener AI i symulator rozmów — po decyzji, czy model ma działać lokalnie, czy przez API.
+Kolejne wersje opisuje [plan rozbudowy](docs/projekt/plan-rozbudowy.md). Najbliższa, 0.2, dodaje moduł freestyle i spontanicznego mówienia oraz plan 30 dni.
