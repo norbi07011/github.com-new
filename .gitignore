@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# local AI helper
+pomocnik/.venv/
+pomocnik/install.log
+__pycache__/

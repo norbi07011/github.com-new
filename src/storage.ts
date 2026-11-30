@@ -23,6 +23,8 @@ export type Profile = {
   /** Show the time from start to first sound in recordings. Off by default. */
   measureStart: boolean;
   onboarded: boolean;
+  /** Ollama model the AI trainer uses; null picks the best installed one. */
+  trainerModel: string | null;
 };
 
 export type Entry = {
@@ -56,6 +58,16 @@ export const weeklyDimensions = [
   { id: 'natural', title: 'Naturalność', question: 'Czy udawało się mówić bez układania zdań w głowie?' },
 ] as const;
 
+/** One conversation with the AI trainer: what was said and what it answered. */
+export type Talk = {
+  id: string;
+  date: string;
+  exerciseId: string;
+  /** Seconds of actual speaking (pauses not counted), summed over all answers. */
+  speechSeconds: number;
+  turns: { who: 'me' | 'coach'; text: string }[];
+};
+
 export type WeeklyId = (typeof weeklyDimensions)[number]['id'];
 
 export type Weekly = { id: string; date: string; scores: Record<WeeklyId, number> };
@@ -64,6 +76,7 @@ const PROFILE_KEY = 'hi.profile.v1';
 const ENTRIES_KEY = 'hi.entries.v1';
 const WEEKLY_KEY = 'hi.weekly.v1';
 const SAMPLES_KEY = 'hi.samples.v1';
+const TALKS_KEY = 'hi.talks.v1';
 
 export function today(): string {
   const d = new Date();
@@ -98,6 +111,7 @@ const freshProfile = (): Profile => ({
   sound: 'warm',
   measureStart: false,
   onboarded: false,
+  trainerModel: null,
 });
 
 export async function loadProfile(): Promise<Profile> {
@@ -117,5 +131,8 @@ export const saveWeekly = (w: Weekly[]) => AsyncStorage.setItem(WEEKLY_KEY, JSON
 export const loadSamples = () => read<Sample[]>(SAMPLES_KEY, []);
 export const saveSamples = (s: Sample[]) => AsyncStorage.setItem(SAMPLES_KEY, JSON.stringify(s));
 
+export const loadTalks = () => read<Talk[]>(TALKS_KEY, []);
+export const saveTalks = (t: Talk[]) => AsyncStorage.setItem(TALKS_KEY, JSON.stringify(t));
+
 export const clearAll = () =>
-  AsyncStorage.multiRemove([PROFILE_KEY, ENTRIES_KEY, WEEKLY_KEY, SAMPLES_KEY]);
+  AsyncStorage.multiRemove([PROFILE_KEY, ENTRIES_KEY, WEEKLY_KEY, SAMPLES_KEY, TALKS_KEY]);

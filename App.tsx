@@ -14,21 +14,27 @@ import { Onboarding } from './src/screens/Onboarding';
 import { Profile } from './src/screens/Profile';
 import { SessionModal } from './src/screens/SessionModal';
 import { Today } from './src/screens/Today';
+import { Trainer } from './src/screens/Trainer';
+import { TrainerModal } from './src/screens/TrainerModal';
+import type { TrainerExercise } from './src/trainer/coach';
 import { WeeklyModal } from './src/screens/WeeklyModal';
 import {
   Entry,
   Profile as ProfileData,
   Sample,
+  Talk,
   Weekly,
   clearAll,
   loadEntries,
   loadProfile,
   loadSamples,
+  loadTalks,
   loadWeekly,
   planDay,
   saveEntries,
   saveProfile,
   saveSamples,
+  saveTalks,
   saveWeekly,
   today,
 } from './src/storage';
@@ -36,6 +42,7 @@ import { space, useTheme } from './src/theme';
 
 const tabs = [
   { id: 'today', label: 'Dziś', icon: 'today-outline' },
+  { id: 'trainer', label: 'Trener', icon: 'chatbubbles-outline' },
   { id: 'calm', label: 'Spokój', icon: 'leaf-outline' },
   { id: 'journal', label: 'Dziennik', icon: 'stats-chart-outline' },
   { id: 'library', label: 'Wiedza', icon: 'book-outline' },
@@ -54,15 +61,18 @@ export default function App() {
   const [exercise, setExercise] = useState<Exercise | null>(null);
   const [guided, setGuided] = useState<GuidedSession | null>(null);
   const [weeklyOpen, setWeeklyOpen] = useState(false);
+  const [talks, setTalks] = useState<Talk[]>([]);
+  const [trainer, setTrainer] = useState<TrainerExercise | null>(null);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   useEffect(() => {
-    Promise.all([loadProfile(), loadEntries(), loadWeekly(), loadSamples()]).then(
-      ([p, e, w, s]) => {
+    Promise.all([loadProfile(), loadEntries(), loadWeekly(), loadSamples(), loadTalks()]).then(
+      ([p, e, w, s, tk]) => {
         setProfile(p);
         setEntries(e);
         setWeekly(w);
         setSamples(s);
+        setTalks(tk);
       },
     );
   }, []);
@@ -90,6 +100,7 @@ export default function App() {
   const wipe = async () => {
     await Promise.all(samples.map((s) => deleteRecording(s.ref).catch(() => {})));
     setSamples([]);
+    setTalks([]);
     await clearAll();
     setEntries([]);
     setWeekly([]);
@@ -123,6 +134,14 @@ export default function App() {
               entries={entries}
               onOpenExercise={setExercise}
               onOpenWarmup={() => setGuided(guidedById('warmup') ?? null)}
+            />
+          )}
+          {tab === 'trainer' && (
+            <Trainer
+              model={profile.trainerModel}
+              talks={talks}
+              onModel={(trainerModel) => updateProfile({ ...profile, trainerModel })}
+              onOpen={setTrainer}
             />
           )}
           {tab === 'calm' && <Calm voice={profile.voice} onOpen={setGuided} />}
@@ -218,6 +237,24 @@ export default function App() {
             visual={profile.visual}
             onVisual={(visual) => updateProfile({ ...profile, visual })}
             onClose={() => setGuided(null)}
+          />
+        )}
+
+        {trainer && (
+          <TrainerModal
+            key={trainer.id}
+            exercise={trainer}
+            model={profile.trainerModel}
+            sound={profile.sound}
+            onSound={(sound) => updateProfile({ ...profile, sound })}
+            onClose={() => setTrainer(null)}
+            onSave={(e, talk) => {
+              updateEntries([...entries, e]);
+              const next = [...talks, talk];
+              setTalks(next);
+              void saveTalks(next);
+              setTrainer(null);
+            }}
           />
         )}
 
