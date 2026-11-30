@@ -1,6 +1,8 @@
 @echo off
 rem Uruchamia lokalnego pomocnika (Whisper + Ollama). Za pierwszym razem instaluje pakiety.
 cd /d "%~dp0"
+set HF_HUB_DISABLE_SYMLINKS_WARNING=1
+set PYTHONIOENCODING=utf-8
 if not exist ".venv\Scripts\python.exe" (
   echo Pierwsze uruchomienie: przygotowuje pomocnika, to potrwa kilka minut...
   python -m venv .venv || goto :err

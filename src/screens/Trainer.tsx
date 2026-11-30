@@ -58,7 +58,7 @@ export function Trainer({ model, talks, onModel, onOpen }: Props) {
                 : !status.ollama
                   ? 'Ollama nie odpowiada. Uruchom Ollamę i dotknij tu.'
                   : !status.whisper
-                    ? 'Brakuje rozpoznawania mowy (Whisper). Uruchom pomocnik/start.bat.'
+                    ? 'Brakuje rozpoznawania mowy. Uruchom pomocnik/start.bat.'
                     : `Wszystko zostaje na tym komputerze · mowa: ${status.device === 'gpu' ? 'karta graficzna' : status.whisperState === 'ready' ? 'procesor' : 'ładuje się przy pierwszym nagraniu'}`}
           </Text>
         </View>

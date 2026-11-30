@@ -1,8 +1,8 @@
 """Lokalny pomocnik aplikacji Human Intelligence.
 
 Działa tylko na tym komputerze (adres 127.0.0.1) i nie wysyła niczego do internetu:
-- /health      czy pomocnik, Whisper i Ollama są gotowe
-- /transcribe  nagranie głosu (WAV) -> tekst (Whisper na karcie graficznej)
+- /health      czy pomocnik, rozpoznawanie mowy i Ollama są gotowe
+- /transcribe  nagranie głosu (WAV 16 kHz) -> tekst, rozpoznawanie mowy na karcie graficznej
 - /chat        rozmowa z lokalnym modelem w Ollamie
 
 Nagrania są przetwarzane w pamięci i nie są zapisywane na dysku.
@@ -22,7 +22,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("HI_PORT", "8787"))
 OLLAMA = os.environ.get("HI_OLLAMA", "http://127.0.0.1:11434")
-WHISPER_MODEL = os.environ.get("HI_WHISPER", "onnx-community/whisper-large-v3-turbo")
+# Model rozpoznawania mowy. Domyślnie NVIDIA Parakeet v3 (zna polski): na tym komputerze
+# rozpoznaje minutę mowy w ok. 1–2 s. Whisper przez onnxruntime działał tu kilkadziesiąt razy wolniej.
+# Inny model: zmienna HI_ASR, np. onnx-community/whisper-large-v3-turbo.
+ASR_MODEL = os.environ.get("HI_ASR", "nemo-parakeet-tdt-0.6b-v3")
+CHUNK_S = 50  # długie nagrania tniemy na kawałki w cichych miejscach
 MAX_AUDIO = 60 * 1024 * 1024  # 60 MB, około pół godziny mowy
 
 # Strony, które mogą rozmawiać z pomocnikiem: tylko aplikacja uruchomiona na tym komputerze.
@@ -30,20 +34,19 @@ ALLOWED_ORIGINS = ("http://localhost", "http://127.0.0.1")
 
 
 _model = None
-_vad = None
 _model_info = {"state": "not_loaded", "device": None, "error": None}
 _model_lock = threading.Lock()
 
 
 def get_model():
-    """Whisper przez onnxruntime (biblioteka Microsoftu), na karcie graficznej przez DirectML.
+    """Model mowy przez onnxruntime (biblioteka Microsoftu), na karcie graficznej przez DirectML.
 
     Nie używamy faster-whisper: jego biblioteki blokuje funkcja Windows "Kontrola aplikacji".
     """
-    global _model, _vad
+    global _model
     with _model_lock:
         if _model is not None:
-            return _model, _vad
+            return _model
         import onnx_asr  # import tutaj: start serwera jest szybki
         import onnxruntime as rt
 
@@ -51,16 +54,19 @@ def get_model():
         gpu = "DmlExecutionProvider" in rt.get_available_providers()
         providers = (["DmlExecutionProvider"] if gpu else []) + ["CPUExecutionProvider"]
         try:
-            _model = onnx_asr.load_model(WHISPER_MODEL, providers=providers)
-            _vad = onnx_asr.load_vad("silero")
+            _model = onnx_asr.load_model(ASR_MODEL, providers=providers)
+            # Pierwsze użycie karty graficznej trwa dłużej; robimy je tu, a nie przy nagraniu.
+            import numpy as np
+
+            _model.recognize(np.zeros(16000, dtype=np.float32))
         except Exception as e:
             _model_info["state"] = "error"
             _model_info["error"] = str(e)
             raise
         _model_info["device"] = "gpu" if gpu else "cpu"
         _model_info["state"] = "ready"
-        print(f"[pomocnik] Whisper gotowy ({_model_info['device']}).", flush=True)
-        return _model, _vad
+        print(f"[pomocnik] Rozpoznawanie mowy gotowe ({ASR_MODEL}, {_model_info['device']}).", flush=True)
+        return _model
 
 
 def read_wav(data: bytes):
@@ -81,17 +87,64 @@ def read_wav(data: bytes):
     return audio, rate
 
 
+def _frames_db(audio, rate: int, frame_s: float = 0.03):
+    import numpy as np
+
+    n = int(rate * frame_s)
+    usable = len(audio) // n * n
+    frames = audio[:usable].reshape(-1, n)
+    return 10 * np.log10((frames**2).mean(axis=1) + 1e-12), n
+
+
+def split_at_pauses(audio, rate: int) -> list:
+    """Kawałki po ok. CHUNK_S sekund, cięte w najcichszym miejscu w pobliżu granicy."""
+    import numpy as np
+
+    db, n = _frames_db(audio, rate)
+    chunks, start = [], 0
+    step = CHUNK_S * rate
+    while len(audio) - start > step * 1.3:
+        lo, hi = (start + step - 8 * rate) // n, (start + step + 8 * rate) // n
+        window = db[lo:hi]
+        # Najcichsze ~0.3 s w oknie.
+        smooth = np.convolve(window, np.ones(10) / 10, mode="same")
+        cut = (lo + int(np.argmin(smooth))) * n
+        chunks.append(audio[start:cut])
+        start = cut
+    chunks.append(audio[start:])
+    return [c for c in chunks if len(c) > rate // 4]
+
+
+def speech_seconds(audio, rate: int) -> float:
+    """Przybliżony czas samego mówienia: ramki wyraźnie głośniejsze od tła."""
+    import numpy as np
+
+    db, n = _frames_db(audio, rate)
+    if len(db) == 0:
+        return 0.0
+    floor = float(np.percentile(db, 10))
+    voiced = (db > floor + 10) & (db > -55)
+    return float(voiced.sum() * n / rate)
+
+
 def transcribe(data: bytes) -> dict:
-    model, vad = get_model()
+    model = get_model()
     audio, rate = read_wav(data)
+    if rate != 16000:
+        raise ValueError("Oczekuję nagrania 16 kHz.")
     t0 = time.time()
-    parts = list(model.with_vad(vad).recognize(audio, sample_rate=rate, language="pl"))
-    text = " ".join(p.text.strip() for p in parts if p.text.strip()).strip()
-    speech = sum(max(0.0, p.end - p.start) for p in parts)
+    texts = []
+    for chunk in split_at_pauses(audio, rate):
+        kw = {"language": "pl"} if "whisper" in ASR_MODEL else {}
+        part = model.recognize(chunk, **kw)
+        text = getattr(part, "text", part)
+        if text and text.strip():
+            texts.append(text.strip())
+    text = " ".join(texts)
     return {
         "text": text,
         "words": len(text.split()),
-        "speechSeconds": round(speech, 1),
+        "speechSeconds": round(speech_seconds(audio, rate), 1),
         "audioSeconds": round(len(audio) / rate, 1),
         "tookSeconds": round(time.time() - t0, 1),
     }
@@ -156,7 +209,7 @@ def health() -> dict:
         "ollama": ollama_ok,
         "models": models,
         "whisper": whisper_ok,
-        "whisperModel": WHISPER_MODEL,
+        "asrModel": ASR_MODEL,
         "whisperState": _model_info["state"],
         "device": _model_info["device"],
     }
@@ -237,7 +290,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    print(f"[pomocnik] Działa na http://{HOST}:{PORT}  (Ollama: {OLLAMA}, Whisper: {WHISPER_MODEL})", flush=True)
+    print(f"[pomocnik] Działa na http://{HOST}:{PORT}  (Ollama: {OLLAMA}, mowa: {ASR_MODEL})", flush=True)
     if "--warm" in sys.argv:
         threading.Thread(target=get_model, daemon=True).start()
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
