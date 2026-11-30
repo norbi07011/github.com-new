@@ -138,7 +138,9 @@ Ryzyko: sam pomiar może podnosić presję. Jeśli po dwóch tygodniach własneg
 | 0.4 — częściowo | Zrobione: odpowiedzi słowami zamiast skali liczbowej, podkład dźwiękowy w sesjach, sesja „Rozmowa ze sobą”, przyjaźniejsze pytania. Zostało: bit i metronom, D4 w trybach z rymami i bez, D7 spacer z podpowiedziami głosowymi | — |
 | 0.5 | Drabina sytuacji, zadania w prawdziwym życiu, przypomnienia, eksport dla specjalisty, plik instalacyjny na Androida | Decyzja, czy aplikacja jest gotowa dla pierwszych testerów |
 | 0.6 | Budowanie repertuaru, podpowiedzi w trzech językach, podpowiedzi rymów | — |
-| 1.0 | Trener AI i symulator rozmów; laboratorium emocji i dziennik ABC z pierwotnej specyfikacji | Decyzja o modelu AI i sposobie przechowywania danych |
+| 0.5a — zrobione | Trener AI dla Modułu A (A1–A5): zakładka „Trener”, sesja w osobnym oknie (wprowadzenie głosem, muzyka w tle, licznik samego czasu mówienia, odpowiedź trenera, kolejne rundy, zapis rozmowy w dzienniku). Lokalny pomocnik: rozpoznawanie mowy (Parakeet v3 przez onnxruntime/DirectML) i modele Ollamy. Sprawdzone w przeglądarce na komputerze automatycznym testem; mówienie do prawdziwego mikrofonu do sprawdzenia przez właściciela. | Tydzień używania, ocena jakości odpowiedzi trenera |
+| 0.5b | Ten sam wzór dla Modułu B i C, medytacje z asystentem AI, plan 30 dni prowadzony przez trenera, podgląd rozmów w Dzienniku | Akceptacja 0.5a |
+| 1.0 | Symulator rozmów; laboratorium emocji i dziennik ABC z pierwotnej specyfikacji | Decyzja o modelu AI i sposobie przechowywania danych |
 
 ## 7. Otwarte decyzje
 
@@ -146,7 +148,7 @@ Ryzyko: sam pomiar może podnosić presję. Jeśli po dwóch tygodniach własneg
 | --- | --- | --- |
 | Skąd bity | Prosty bit generowany w aplikacji / gotowe pętle na wolnej licencji / własne nagrania | Jakość dźwięku, rozmiar aplikacji, kwestie prawne |
 | Czas do pierwszego słowa | Wdrażać w 0.3 / odłożyć / pominąć | To najtrafniejszy pomiar głównej trudności, ale też największe ryzyko presji |
-| Trener AI | Model na urządzeniu / model przez API | Prywatność nagrań i zapisków, koszt, jakość rozmowy |
+| Trener AI | Rozstrzygnięte 30.11.2026: modele lokalne w Ollamie (domyślnie qwen3:14b), rozpoznawanie mowy lokalnie | Nic nie wychodzi z komputera; wymaga uruchomionego pomocnika |
 | Plan 14 dni a plan 30 dni | Dwie osobne ścieżki / jeden połączony plan | Prostota pierwszego uruchomienia |
 
 ## 8. Estetyka i sposób prowadzenia użytkownika
@@ -356,3 +358,13 @@ Jedno podejście czy osobne nagrania: cena zależy od liczby znaków, więc jest
 **Podkład.** Trzy własne, wygenerowane kodem podkłady stereo po 48 sekund, zapętlone bez przerwy: „Ciepły” (powoli zmieniające się akordy), „Fale morza” (szum falujący co kilka sekund) i „Dzwonki” (cichy podkład z rzadkimi dzwonkami). Wybiera się je w oknie sesji przed startem; jest też „Cisza”. Skrypt: `scripts/make-ambient.mjs`.
 
 Do poprawy później: pliki są w formacie WAV (około 4 MB każdy), bo skompresowane formaty zostawiają słyszalną przerwę w pętli. Przed wydaniem aplikacji warto dodać płynne przejście między końcem a początkiem i przejść na mniejsze pliki.
+
+## 10. Trener AI — jak działa (wersja 0.5a)
+
+| Element | Rozwiązanie | Uwagi |
+| --- | --- | --- |
+| Pomocnik | `pomocnik/server.py`, adres 127.0.0.1:8787, przyjmuje zapytania tylko z aplikacji na tym komputerze | Nagrania przetwarzane w pamięci, bez zapisu na dysk i bez treści w logach |
+| Rozpoznawanie mowy | NVIDIA Parakeet TDT 0.6b v3 przez onnxruntime z DirectML | faster-whisper i ctranslate2 blokuje Windows „Kontrola aplikacji”; Whisper przez onnxruntime działał tu kilkadziesiąt razy wolniej. Inny model: zmienna `HI_ASR` |
+| Czas mówienia | Liczony w przeglądarce z poziomu głosu względem szumu tła; pauzy nie są liczone | Wynik nie jest pokazywany jako ocena; trener ma polecenie nie oceniać tempa |
+| Odpowiedź trenera | Model z Ollamy (domyślnie qwen3:14b, wybór w zakładce), 3–5 zdań, nawiązanie do treści, jedno pytanie | Zasady bezpieczeństwa w poleceniu systemowym: bez diagnoz, przy sygnałach kryzysu 113 Zelfmoordpreventie |
+| Telefon | Na razie bez trenera: pomocnik działa tylko na komputerze | Do decyzji później: dostęp z telefonu w sieci domowej |

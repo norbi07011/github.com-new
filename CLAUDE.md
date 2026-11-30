@@ -51,3 +51,4 @@
 - Pakiety Expo instaluję w wersjach z `node_modules/expo/bundledNativeModules.json` (`npx expo install` może nie mieć dostępu do sieci).
 - Treść zakładki Wiedza powstaje z `docs/kompendium` poleceniem `npm run content`.
 - Potwierdzenia robimy dwuetapowym przyciskiem w aplikacji, nie oknem systemowym — działa tak samo na telefonie i w przeglądarce.
+- Trener AI: pomocnik `pomocnik/server.py` (127.0.0.1:8787). Na komputerze właściciela Windows blokuje niepodpisane biblioteki (faster-whisper, ctranslate2, PyAV) — używamy onnxruntime (Microsoft) z DirectML. Nagranie z przeglądarki idzie jako WAV 16 kHz.

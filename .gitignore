@@ -44,3 +44,6 @@ yarn-error.*
 pomocnik/.venv/
 pomocnik/install.log
 __pycache__/
+_shots/
+pomocnik/_*
+pomocnik/*.wav

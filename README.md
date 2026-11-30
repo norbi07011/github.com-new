@@ -4,10 +4,11 @@ Aplikacja do treningu komunikacji i rozumienia siebie. Jeden kod działa na Andr
 
 Obecna wersja jest budowana dla jednej osoby — autora. Dopiero po sprawdzeniu, że program działa, trafi do innych.
 
-## Co jest w wersji 0.4
+## Co jest w wersji 0.5
 
 | Zakładka | Co robi |
 | --- | --- |
+| Trener | Sesje z trenerem AI dla Modułu A: wprowadzenie głosem, muzyka w tle, licznik samego czasu mówienia, odpowiedź trenera na to, co powiedziałeś |
 | Dziś | Karty ćwiczeń na bieżący dzień planu (14 lub 30 dni), rozgrzewka, wskazówka dnia |
 | Spokój | Sesje prowadzone głosem telefonu z cichym podkładem: rozgrzewka, spokojny oddech, trzy minuty uważności, rozmowa ze sobą (pytania i pauzy na odpowiedź) |
 | Dziennik | Zmiana napięcia po ćwiczeniach, ranking ćwiczeń, nagrania głosu z odsłuchem, cotygodniowa samoocena w sześciu wymiarach |
@@ -16,9 +17,19 @@ Obecna wersja jest budowana dla jednej osoby — autora. Dopiero po sprawdzeniu,
 
 Każde ćwiczenie otwiera się w osobnym oknie i prowadzi krok po kroku: opis, napięcie przed, ćwiczenie z minutnikiem i losowym tematem, napięcie po, jedno zdanie do dziennika.
 
-Wszystkie dane, także nagrania głosu, zostają na urządzeniu. Aplikacja niczego nie wysyła i nie ma kont użytkowników.
+Wszystkie dane, także nagrania głosu i rozmowy z trenerem, zostają na urządzeniu. Trener rozmawia tylko z pomocnikiem uruchomionym na tym samym komputerze. Aplikacja nie ma kont użytkowników.
 
 Aplikacja nie diagnozuje i nie zastępuje logopedy, psychologa ani lekarza.
+
+## Trener AI na komputerze (Windows)
+
+Zakładka **Trener** prowadzi ćwiczenia Modułu A głosem, słucha, co mówisz, i odpowiada. Wszystko działa lokalnie: rozpoznawanie mowy na karcie graficznej i modele w Ollamie.
+
+1. Uruchom Ollamę (z modelem, np. `qwen3:14b`).
+2. Kliknij dwukrotnie `start.bat` w folderze aplikacji. Otworzy się okno „Pomocnik AI” i aplikacja w przeglądarce.
+3. Za pierwszym razem pomocnik instaluje pakiety i pobiera model mowy (ok. 2,5 GB) — to potrwa kilka minut.
+
+Gdy karta graficzna jest zajęta innym programem (np. ComfyUI), trener odpowiada wyraźnie wolniej.
 
 ## Uruchomienie
 
